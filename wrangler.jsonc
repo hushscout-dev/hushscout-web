@@ -1,0 +1,20 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "hushscout-web",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-07",
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "hushscout-db",
+      "database_id": "50a9061f-f52e-460e-8367-3a18209ce405"
+    }
+  ],
+  "triggers": {
+    "crons": ["*/30 * * * *"]
+  }
+}
