@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="obsidian">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HushScout — Subsonic Ammo, HUB Mounts &amp; Suppressor Search</title>
+  <meta name="description" content="Objective technical specs, compatibility data, and pre-tax landed pricing for subsonic ammunition (<1,050 fps), HUB 1.375x24 mounts, and suppressors." />
+  <meta property="og:title" content="HushScout.com — Subsonic Ammo, HUB Mounts & Suppressor Search" />
+  <meta property="og:description" content="Compare pre-tax landed cost-per-round, HUB 1.375x24 mount specs, and suppressor barrel ratings with zero third-party rating friction." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://hushscout.com/" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23121722' stroke='%2338bdf8' stroke-width='3'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-weight='bold' font-size='26' fill='%2338bdf8'%3EHS%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+
+  <!-- Locked Production Theme Tokens: Obsidian / Sky -->
+  <style>
+    :root,
+    [data-theme="obsidian"] {
+      --bg-canvas: 11 14 20;         /* #0b0e14 */
+      --bg-panel: 18 23 34;          /* #121722 */
+      --bg-panel-alt: 24 32 48;      /* #182030 */
+      --bg-chip: 15 20 30;           /* #0f141e */
+      --border-line: 37 48 71;       /* #253047 */
+      --text-primary: 248 250 252;   /* #f8fafc */
+      --text-secondary: 203 213 225; /* #cbd5e1 */
+      --text-muted: 148 163 184;     /* #94a3b8 */
+      --accent: 56 189 248;          /* #38bdf8 Sky */
+      --accent-fg: 11 14 20;         /* #0b0e14 */
+      --signal-ok: 16 185 129;       /* #10b981 Emerald */
+      --signal-warn: 245 158 11;     /* #f59e0b Amber */
+      color-scheme: dark;
+    }
+  </style>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          },
+          colors: {
+            obsidian: 'rgb(var(--bg-canvas) / <alpha-value>)',
+            panel: 'rgb(var(--bg-panel) / <alpha-value>)',
+            panelAlt: 'rgb(var(--bg-panel-alt) / <alpha-value>)',
+            chip: 'rgb(var(--bg-chip) / <alpha-value>)',
+            line: 'rgb(var(--border-line) / <alpha-value>)',
+            ink: 'rgb(var(--text-primary) / <alpha-value>)',
+            inkSub: 'rgb(var(--text-secondary) / <alpha-value>)',
+            inkMuted: 'rgb(var(--text-muted) / <alpha-value>)',
+            accent: 'rgb(var(--accent) / <alpha-value>)',
+            accentFg: 'rgb(var(--accent-fg) / <alpha-value>)',
+            emeraldSignal: 'rgb(var(--signal-ok) / <alpha-value>)',
+            amberWarn: 'rgb(var(--signal-warn) / <alpha-value>)'
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-obsidian text-ink min-h-screen flex flex-col font-sans antialiased">
+  <!-- Sticky Top Navigation -->
+  <header class="border-b border-line bg-panel/95 backdrop-blur sticky top-0 z-30 shadow-xs">
+    <div class="max-w-7xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-4">
+      <a href="#ammo" onclick="navigateHash('#ammo', event)" class="flex items-center gap-3 text-left group focus:outline-none">
+        <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-accent/15 border border-accent/40 text-accent font-mono font-semibold text-base group-hover:bg-accent/20 transition">
+          HS
+        </span>
+        <div>
+          <div class="font-bold tracking-tight text-lg text-ink leading-tight">
+            HushScout<span class="text-accent">.com</span>
+          </div>
+          <p class="text-xs text-inkMuted">Pre-Tax Landed Cost &bull; Suppressor &amp; Subsonic Compatibility</p>
+        </div>
+      </a>
+
+      <nav class="flex flex-wrap items-center gap-2 text-xs sm:text-sm" aria-label="Primary Navigation">
+        <a href="#ammo" id="nav-portal" onclick="navigateHash('#ammo', event)"
+          class="nav-link px-3.5 py-2 rounded-lg bg-accent/15 text-accent border border-accent/35 font-medium transition">
+          Search Portal
+        </a>
+        <a href="#guides" id="nav-guides" onclick="navigateHash('#guides', event)"
+          class="nav-link px-3.5 py-2 rounded-lg text-inkSub border border-transparent hover:bg-panelAlt transition">
+          Compatibility &amp; Buyer Guides
+        </a>
+        <a href="#legal-affiliate" id="nav-legal" onclick="navigateHash('#legal-affiliate', event)"
+          class="nav-link px-3.5 py-2 rounded-lg text-inkSub border border-transparent hover:bg-panelAlt transition">
+          Disclosures &amp; Legal
+        </a>
+        <button type="button" onclick="openAlertsDrawer()"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-panelAlt border border-line hover:border-accent text-ink font-medium transition">
+          <span>Active Alerts</span>
+          <span id="active-alerts-badge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-accent/20 text-accent font-mono text-xs font-semibold">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- PRIMARY VIEW: 3-Tab Search & Compatibility Aggregator -->
+  <main id="view-portal" class="flex-1 max-w-7xl w-full mx-auto px-4 py-6 space-y-5">
+    <!-- 3-Tab Switcher -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5" role="tablist" aria-label="Product Categories">
+      <button type="button" id="tab-ammo" onclick="navigateHash('#ammo')" role="tab" aria-selected="true"
+        class="tab-btn p-4 rounded-xl border border-accent bg-panelAlt text-left transition">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-mono uppercase tracking-wider font-semibold text-accent">Tab 01</span>
+          <span class="text-xs px-2 py-0.5 rounded-md bg-emeraldSignal/15 text-emeraldSignal font-medium">Landed CPR</span>
+        </div>
+        <div class="text-base font-semibold text-ink mt-1.5">Subsonic Ammo</div>
+        <p class="text-xs text-inkMuted mt-1">&lt;1,050 fps verified velocity, grain weight, propellant/cycling specs &amp; landed CPR</p>
+      </button>
+
+      <button type="button" id="tab-mounts" onclick="navigateHash('#mounts')" role="tab" aria-selected="false"
+        class="tab-btn p-4 rounded-xl border border-line bg-panel hover:border-accent/50 text-left transition">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-mono uppercase tracking-wider font-semibold text-inkMuted">Tab 02</span>
+          <span class="text-xs px-2 py-0.5 rounded-md bg-chip border border-line text-inkSub font-medium">HUB 1.375x24</span>
+        </div>
+        <div class="text-base font-semibold text-ink mt-1.5">HUB Mounts &amp; Muzzle Devices</div>
+        <p class="text-xs text-inkMuted mt-1">Plan B / Rearden, KeyMo, ASR, Xeno, Direct Thread pitches &amp; blast-chamber clearance</p>
+      </button>
+
+      <button type="button" id="tab-suppressors" onclick="navigateHash('#suppressors')" role="tab" aria-selected="false"
+        class="tab-btn p-4 rounded-xl border border-line bg-panel hover:border-accent/50 text-left transition">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-mono uppercase tracking-wider font-semibold text-inkMuted">Tab 03</span>
+          <span class="text-xs px-2 py-0.5 rounded-md bg-chip border border-line text-inkSub font-medium">Landed + Transfer</span>
+        </div>
+        <div class="text-base font-semibold text-ink mt-1.5">Suppressors</div>
+        <p class="text-xs text-inkMuted mt-1">Caliber rating, Ti / Inconel / SS, HUB rear threads, barrel minimums &amp; transfer math</p>
+      </button>
+    </div>
+
+    <!-- Contextual NFA / 21+ Compliance Banner (Shown on Suppressors Tab) -->
+    <div id="suppressor-compliance-banner" class="hidden bg-panelAlt border border-amberWarn/40 rounded-xl px-4 py-3 text-xs text-inkSub flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+      <div>
+        <span class="font-semibold text-amberWarn">NFA &amp; Age Eligibility Notice:</span>
+        Suppressors are regulated under the National Firearms Act (NFA) and require purchasers to be 21+ years of age, pass federal/state background checks, and complete transfer through a licensed FFL/SOT dealer. HushScout LLC is a search portal only and does not sell or transfer NFA items.
+      </div>
+      <a href="#legal-terms" onclick="navigateHash('#legal-terms', event)" class="text-accent hover:underline shrink-0 font-medium">View Terms &rarr;</a>
+    </div>
+
+    <!-- Search, Filter, Tax Estimator & Sort Controls -->
+    <section class="bg-panel border border-line rounded-xl p-4 sm:p-5 space-y-4" aria-label="Search and Filters">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3.5">
+        <div class="lg:col-span-4 min-w-0">
+          <label for="filter-search" class="block text-xs font-medium text-inkMuted mb-1.5">Keyword / Caliber / Spec</label>
+          <input id="filter-search" oninput="renderListings()" type="text"
+            placeholder="e.g. 147gr, 300 BLK, Rearden, 5/8x24, Titanium..."
+            class="w-full min-w-0 rounded-lg bg-obsidian border border-line px-3 py-2.5 text-sm text-ink placeholder-inkMuted/70 focus:outline-none focus:border-accent" />
+        </div>
+
+        <div class="lg:col-span-3 min-w-0">
+          <label id="filter-secondary-label" for="filter-secondary" class="block text-xs font-medium text-inkMuted mb-1.5">Filter</label>
+          <select id="filter-secondary" onchange="renderListings()"
+            class="w-full min-w-0 rounded-lg bg-obsidian border border-line px-3 py-2.5 text-sm text-ink focus:outline-none focus:border-accent"></select>
+        </div>
+
+        <div class="lg:col-span-3 min-w-0">
+          <label for="sort-by" class="block text-xs font-medium text-inkMuted mb-1.5">Sort Order</label>
+          <select id="sort-by" onchange="renderListings()"
+            class="w-full min-w-0 rounded-lg bg-obsidian border border-line px-3 py-2.5 text-sm text-ink focus:outline-none focus:border-accent">
+            <option value="true_unit">Lowest Pre-Tax Unit Cost First</option>
+            <option value="landed_price">Lowest Pre-Tax Landed Cost</option>
+            <option value="vendor_asc">Retailer (A&ndash;Z)</option>
+          </select>
+        </div>
+
+        <div class="lg:col-span-2 min-w-0">
+          <label for="filter-tax-rate" class="block text-xs font-medium text-inkMuted mb-1.5">Est. Tax % (Optional)</label>
+          <div class="relative min-w-0">
+            <input id="filter-tax-rate" oninput="renderListings()" type="number" step="0.1" min="0" max="25" value="0"
+              class="w-full min-w-0 rounded-lg bg-obsidian border border-line pl-3 pr-7 py-2.5 text-sm font-mono text-ink focus:outline-none focus:border-accent" />
+            <span class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-mono text-inkMuted">%</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-line/70 text-xs">
+        <div class="flex flex-wrap items-center gap-4">
+          <label class="inline-flex items-center gap-2 cursor-pointer select-none text-ink">
+            <input id="filter-free-ship" onchange="renderListings()" type="checkbox" class="rounded border-line bg-obsidian text-accent focus:ring-0" />
+            <span>Free Shipping Only</span>
+          </label>
+          <span id="results-count" class="font-medium text-inkSub">Showing 0 listings</span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 text-inkMuted">
+          <span id="pricing-basis-note">Pre-Tax Landed Cost = Item + Shipping + Est. Transfer (excl. buyer sales/excise tax)</span>
+          <button type="button" onclick="resetFilters()" class="text-accent hover:underline font-medium">Reset</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Above-the-Fold FTC Affiliate Disclosure Bar -->
+    <div class="bg-panelAlt/85 border border-line rounded-xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-inkSub">
+      <div>
+        <span class="font-semibold text-accent">Affiliate Disclosure:</span>
+        HushScout.com is reader-supported. Outbound retailer links may earn HushScout LLC an affiliate commission at no extra cost to you. Results are strictly price- and spec-sorted.
+      </div>
+      <a href="#legal-affiliate" onclick="navigateHash('#legal-affiliate', event)" class="text-ink hover:text-accent underline shrink-0 font-medium">Full Disclosure</a>
+    </div>
+
+    <!-- Listings Container -->
+    <section id="listings-grid" class="space-y-3" aria-live="polite"></section>
+  </main>
+
+  <!-- SECONDARY VIEW: Compatibility & Buyer Guides -->
+  <section id="view-guides" class="hidden flex-1 max-w-6xl w-full mx-auto px-4 py-8 space-y-6">
+    <div class="flex flex-wrap items-center justify-between gap-4 border-b border-line pb-5">
+      <div>
+        <span class="text-xs font-mono uppercase tracking-wider text-accent font-semibold">Technical Reference Library</span>
+        <h1 class="text-2xl font-bold text-ink mt-1">Compatibility &amp; Buyer Guides</h1>
+        <p class="text-sm text-inkMuted mt-1">Objective engineering specs, thread standards, and landed pricing methodology.</p>
+      </div>
+      <a href="#ammo" onclick="navigateHash('#ammo', event)"
+        class="px-4 py-2 rounded-lg bg-panelAlt border border-line text-sm text-accent hover:border-accent transition">
+        &larr; Back to Search Portal
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <aside class="lg:col-span-4 space-y-2" id="guides-nav" aria-label="Guide Topics"></aside>
+      <article id="guide-article" class="lg:col-span-8 bg-panel border border-line rounded-xl p-6 sm:p-8 space-y-4 text-sm leading-relaxed text-inkSub"></article>
+    </div>
+  </section>
+
+  <!-- TERTIARY VIEW: Legal, Disclosures & Privacy Center -->
+  <section id="view-legal" class="hidden flex-1 max-w-5xl w-full mx-auto px-4 py-8 space-y-6">
+    <div class="flex flex-wrap items-center justify-between gap-4 border-b border-line pb-5">
+      <div>
+        <h1 class="text-2xl font-bold text-ink">Legal, Disclosures &amp; Privacy Center</h1>
+        <p class="text-sm text-inkMuted mt-1">Operated by HushScout LLC &bull; 4539 N 22nd St, Ste R, Phoenix, AZ 85016</p>
+      </div>
+      <a href="#ammo" onclick="navigateHash('#ammo', event)"
+        class="px-4 py-2 rounded-lg bg-panelAlt border border-line text-sm text-accent hover:border-accent transition">
+        &larr; Back to Search Portal
+      </a>
+    </div>
+
+    <!-- Legal Sub-Tabs -->
+    <div class="flex flex-wrap gap-2" role="tablist" aria-label="Legal Documents">
+      <button type="button" data-legal-key="affiliate" onclick="navigateHash('#legal-affiliate')"
+        class="legal-tab px-3.5 py-2 rounded-lg bg-panelAlt border border-accent/50 text-accent text-xs font-medium transition">
+        FTC Affiliate Disclosure
+      </button>
+      <button type="button" data-legal-key="privacy" onclick="navigateHash('#legal-privacy')"
+        class="legal-tab px-3.5 py-2 rounded-lg bg-panel border border-line text-inkSub hover:border-accent/50 text-xs font-medium transition">
+        Privacy Policy
+      </button>
+      <button type="button" data-legal-key="terms" onclick="navigateHash('#legal-terms')"
+        class="legal-tab px-3.5 py-2 rounded-lg bg-panel border border-line text-inkSub hover:border-accent/50 text-xs font-medium transition">
+        Terms of Use
+      </button>
+      <button type="button" data-legal-key="about" onclick="navigateHash('#legal-about')"
+        class="legal-tab px-3.5 py-2 rounded-lg bg-panel border border-line text-inkSub hover:border-accent/50 text-xs font-medium transition">
+        About &amp; Contact
+      </button>
+    </div>
+
+    <article id="legal-content" class="bg-panel border border-line rounded-xl p-6 sm:p-8 space-y-4 text-sm leading-relaxed text-inkSub"></article>
+  </section>
+
+  <!-- Create Price-Drop / Restock Alert Modal -->
+  <div id="alert-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="alert-item-title">
+    <div class="bg-panel border border-line rounded-xl max-w-lg w-full p-6 space-y-4 shadow-2xl">
+      <div class="flex items-start justify-between gap-4">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-wider text-accent font-semibold">Automated Price &amp; Stock Alert</span>
+          <h3 id="alert-item-title" class="text-base sm:text-lg font-bold text-ink mt-1">Item Name</h3>
+          <p id="alert-item-meta" class="text-xs text-inkMuted mt-0.5"></p>
+        </div>
+        <button type="button" onclick="closeAlertModal()" aria-label="Close modal" class="text-inkMuted hover:text-ink text-2xl leading-none px-1">&times;</button>
+      </div>
+
+      <form onsubmit="submitAlert(event)" class="space-y-3.5">
+        <div>
+          <label for="alert-email" class="block text-xs font-medium text-inkSub mb-1">Notification Email</label>
+          <input id="alert-email" type="email" required placeholder="you@example.com"
+            class="w-full rounded-lg bg-obsidian border border-line px-3 py-2.5 text-sm text-ink focus:outline-none focus:border-accent" />
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="alert-target-price" class="block text-xs font-medium text-inkSub mb-1">Target Pre-Tax Landed Price ($)</label>
+            <input id="alert-target-price" type="number" step="0.01" min="0.01" required
+              class="w-full rounded-lg bg-obsidian border border-line px-3 py-2.5 text-sm font-mono text-ink focus:outline-none focus:border-accent" />
+          </div>
+          <div>
+            <label for="alert-trigger-type" class="block text-xs font-medium text-inkSub mb-1">Trigger Condition</label>
+            <select id="alert-trigger-type"
+              class="w-full rounded-lg bg-obsidian border border-line px-3 py-2.5 text-sm text-ink focus:outline-none focus:border-accent">
+              <option value="price_or_restock">Target Price OR Restock</option>
+              <option value="price_only">Target Price Drop Only</option>
+              <option value="restock_only">Back-in-Stock Alert Only</option>
+            </select>
+          </div>
+        </div>
+        <div class="flex items-center justify-end gap-2.5 pt-2">
+          <button type="button" onclick="closeAlertModal()" class="px-4 py-2 rounded-lg bg-panelAlt border border-line text-inkSub text-sm hover:text-ink">Cancel</button>
+          <button type="submit" class="px-4 py-2 rounded-lg bg-accent text-accentFg font-semibold text-sm hover:opacity-95">Save Alert</button>
+        </div>
+      </form>
+
+      <!-- CAN-SPAM Compliant Email Dispatch Preview -->
+      <div id="alert-feedback" class="hidden space-y-2.5 text-xs bg-obsidian border border-emeraldSignal/40 rounded-xl p-3.5">
+        <div class="text-emeraldSignal font-semibold" id="alert-feedback-summary"></div>
+        <div class="text-inkMuted border-t border-line pt-2 space-y-1 font-mono text-[11px]">
+          <div><span class="opacity-75">Sender:</span> HushScout Alerts &lt;deals@hushscout.com&gt;</div>
+          <div><span class="opacity-75">Footer:</span> HushScout LLC &bull; 4539 N 22nd St, Ste R, Phoenix, AZ 85016 &bull; <span class="underline text-accent">Unsubscribe</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Active Alerts Manager Drawer/Modal -->
+  <div id="alerts-drawer" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="alerts-drawer-title">
+    <div class="bg-panel border border-line rounded-xl max-w-xl w-full p-6 space-y-4 shadow-2xl max-h-[85vh] flex flex-col">
+      <div class="flex items-start justify-between gap-4 border-b border-line pb-3">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-wider text-accent font-semibold">Saved Subscriptions</span>
+          <h3 id="alerts-drawer-title" class="text-lg font-bold text-ink mt-0.5">Active Price &amp; Restock Alerts</h3>
+        </div>
+        <button type="button" onclick="closeAlertsDrawer()" aria-label="Close alerts manager" class="text-inkMuted hover:text-ink text-2xl leading-none px-1">&times;</button>
+      </div>
+
+      <div id="alerts-drawer-list" class="overflow-y-auto space-y-2.5 flex-1 pr-1"></div>
+
+      <div class="flex items-center justify-between gap-3 border-t border-line pt-3 text-xs text-inkMuted">
+        <span>Stored locally &amp; synced when backend endpoint is active</span>
+        <button type="button" onclick="closeAlertsDrawer()" class="px-4 py-2 rounded-lg bg-panelAlt border border-line text-ink hover:border-accent">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CAN-SPAM & Privacy-Safe Footer -->
+  <footer class="border-t border-line bg-panel mt-14">
+    <div class="max-w-7xl mx-auto px-4 py-7 flex flex-col md:flex-row items-start md:items-center justify-between gap-5 text-xs text-inkMuted">
+      <div class="space-y-1.5">
+        <div class="text-ink font-semibold">HushScout LLC</div>
+        <div>4539 N 22nd St, Ste R, Phoenix, AZ 85016 &bull; Support: <a href="mailto:admin@hushscout.com" class="text-accent hover:underline">admin@hushscout.com</a> &bull; Partnerships: <a href="mailto:deals@hushscout.com" class="text-accent hover:underline">deals@hushscout.com</a></div>
+        <div>HushScout.com is an independent price comparison and technical specification portal. We do not sell firearms, ammunition, or NFA items directly.</div>
+      </div>
+      <div class="flex flex-wrap gap-4 shrink-0">
+        <a href="#legal-affiliate" onclick="navigateHash('#legal-affiliate', event)" class="hover:text-ink underline">Affiliate Disclosure</a>
+        <a href="#legal-privacy" onclick="navigateHash('#legal-privacy', event)" class="hover:text-ink underline">Privacy Policy</a>
+        <a href="#legal-terms" onclick="navigateHash('#legal-terms', event)" class="hover:text-ink underline">Terms of Use</a>
+        <a href="#legal-about" onclick="navigateHash('#legal-about', event)" class="hover:text-ink underline">About &amp; Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Production Deployment Configuration Hook (Connect Supabase/Neon + Resend API endpoint here)
+    window.HUSHSCOUT_CONFIG = {
+      alertEndpoint: null, // e.g., 'https://api.hushscout.com/v1/alerts'
+      storageKey: 'hushscout_saved_alerts_v1'
+    };
+
+    // 16 Neutral Retailer Listings (Strictly Objective Specs & Landed Cost Math — Zero Crowd Ratings/Sentiment)
+    const CATALOG = {
+      ammo: [
+        {
+          id: 'ammo-1',
+          vendor: 'True Shot Ammo',
+          title: 'Federal Syntech Range 9mm 147gr TSJ Subsonic (500 rd Case)',
+          caliber: '9mm Luger',
+          grain: '147gr',
+          fps: '1,000 fps (Subsonic)',
+          rounds: 500,
+          itemPrice: 129.95,
+          shipping: 0,
+          freeShipping: true,
+          inStock: true,
+          mapProtected: false,
+          belowMap: false,
+          techNote: 'Total Synthetic Jacket (TSJ) flat-nose projectile; lead-free primer and clean-burning propellant formulated to minimize suppressor baffle fouling.',
+          url: 'https://www.trueshotammo.com/'
+        },
+        {
+          id: 'ammo-2',
+          vendor: 'Discreet Ballistics',
+          title: '.300 AAC Blackout 220gr Selous Subsonic (200 rd Case)',
+          caliber: '.300 BLK',
+          grain: '220gr',
+          fps: '1,020 fps (Subsonic)',
+          rounds: 200,
+          itemPrice: 189.99,
+          shipping: 0,
+          freeShipping: true,
+          inStock: true,
+          mapProtected: true,
+          belowMap: false,
+          techNote: 'Low-flash propellant load tuned for 9" to 16" barrels; full-power gas port pressure curve for reliable bolt lock-back on semi-auto hosts.',
+          url: 'https://discreetballistics.com/'
+        },
+        {
+          id: 'ammo-3',
+          vendor: 'Palmetto State Armory',
+          title: 'CCI Quiet-22 .22 LR 40gr Segmented HP Subsonic (300 rd Brick)',
+          caliber: '.22 LR',
+          grain: '40gr',
+          fps: '710 fps (Subsonic)',
+          rounds: 300,
+          itemPrice: 26.99,
+          shipping: 0,
+          freeShipping: true,
+          inStock: true,
+          mapProtected: false,
+          belowMap: false,
+          techNote: '710 fps muzzle velocity; engineered for bolt-action, lever-action, and single-shot rimfire hosts (standard semi-auto springs may require manual cycling).',
+          url: 'https://palmettostatearmory.com/'
+        },
+        {
+          id: 'ammo-4',
+          vendor: 'Underwood Ammo',
+          title: '.300 AAC Blackout 220gr Sierra MatchKing HPBT Subsonic (100 rd Pack)',
+          caliber: '.300 BLK',
+          grain: '220gr',
+          fps: '1,025 fps (Subsonic)',
+          rounds: 100,
+          itemPrice: 99.99,
+          shipping: 15.00,
+          freeShipping: false,
+          inStock: true,
+          mapProtected: false,
+          belowMap: false,
+          techNote: 'Flash-suppressed powder blend; 1:7 or 1:8 twist barrel recommended for full 220gr projectile stabilization.',
+          url: 'https://underwoodammo.com/'
+        },
+        {
+          id: 'ammo-5',
+          vendor: 'Phantom Defense',
+          title: '9mm Luger 150gr Subsonic Match Flat Point (250 rd Pack)',
+          caliber: '9mm Luger',
+          grain: '150gr',
+          fps: '930 fps (Subsonic)',
+          rounds: 250,
+          itemPrice: 74.50,
+          shipping: 0,
+          freeShipping: true,
+          inStock: true,
+          mapProtected: false,
+          belowMap: false,
+          techNote: 'Heavy 150gr projectile stays reliably subsonic in both 4.5" pistol barrels and 8"+ PCC barrels without supersonic crack.',
+          url: 'https://phantomdefense.co/'
+        },
+        {
+          id: 'ammo-6',
+          vendor: 'Hornady',
+          title: '.338 ARC 307gr SUB-X Subsonic (20 rd Box)',
+          caliber: '.338 ARC',
+          grain: '307gr',
+          fps: '1,050 fps (Subsonic)',
+          rounds: 20,
+          itemPrice: 31.99,
+          shipping: 0,
+          freeShipping: true,
+          inStock: true,
+          mapProtected: true,
+          belowMap: false,
+          techNote: '307gr Flex Tip Sub-X projectile engineered for reliable expansion at subsonic velocities; optimized for 1:8 twist .338 ARC gas and bolt hosts.',
+          url: 'https://www.hornady.com/'
+        }
+      ],
+      mounts: [
+        {
+          id: 'mount-1',
+          vendor: 'Rearden Mfg',
+          title: 'Atlas HUB (1.375x24) Taper Mount Adapter — Nitride',
+          ecosystem: 'Plan B / Rearden',
+          thread: '1.375x24 HUB',
+          unitPrice: 75.00,
+          shipping: 6.00,
+          freeShipping: false,
+          inStock: true,
+          mapProtected: false,
+          belowMap: false,
+          techNote: '17-4 PH stainless steel with black nitride finish; adds 0.35" overall length. Verify blast-chamber depth against muzzle device overrun.',
+          url: 'https://www.reardenmfg.com/'
+        },
+        {
+          id: 'mount-2',
+          vendor: 'Primary Arms',
+          title: 'SilencerCo Bravo Direct Thread Mount 5/8x24 (1.375x24 HUB)',
+          ecosystem: 'Direct Thread (HUB)',
+          thread: '5/8x24 to 1.375x24 HUB',
+          unitPrice: 89.00,
+          shipping: 0,
+          freeShipping: true,
+          inStock: true,
+          mapProtected: true,
+          belowMap: true,
+          techNote: 'Direct-thread HUB rear mount for .30 cal / 5/8x24 barrels; minimal added length and weight for dedicated host setups.',
+          url: 'https://www.primaryarms.com/'
+        },
+        {
+          id: 'mount-3',
+          vendor: 'Brownells',
+          title: 'Dead Air KeyMo Adapter — Bravo / HUB (1.375x24)',
+          ecosystem: 'KeyMo',
+          thread: '1.375x24 HUB',
+          unitPrice: 219.99,
+          shipping: 0,
+          freeShipping: true,
+          inStock: true,
+          mapProtected: true,
+          belowMap: false,
+          techNote: 'Ratcheting QD mount compatible with KeyMo flash hiders and brakes; fits standard 1.375x24 HUB rear suppressor threads.',
+          url: 'https://www.brownells.com/'
+        },
+        {
+          id: 'mount-4',
+          vendor: 'SilencerCo',
+          title: 'Bravo ASR Mount (1.375x24 HUB)',
+          ecosystem: 'ASR',
+          thread: '1.375x24 HUB',
+          unitPrice: 145.00,
+          shipping: 9.95,
+          freeShipping: false,
+          inStock: true,
+          mapProtected: true,
+          belowMap: false,
+          techNote: 'Active Spring Retention locking collar; fits Omega 300, Hybrid 46, Scythe-Ti, and third-party 1.375x24 HUB suppressors.',
+          url: 'https://silencerco.com/'
+        },
+        {
+          id: 'mount-5',
+          vendor: 'MidwayUSA',
+          title: 'Dead Air Xeno Adapter — 1.375x24 HUB Left-Hand Taper',
+          ecosystem: 'Xeno',
+          thread: '1.375x24 HUB',
+          unitPrice: 129.99,
+          shipping: 0,
+          freeShipping: true,
+          inStock: true,
+          mapProtected: false,
+          belowMap: false,
+          techNote: 'Left-hand external threads prevent mount loosening when removing suppressor from barrel; lightweight 1.375x24 HUB interface.',
+          url: 'https://www.midwayusa.com/'
+        }
+      ],
+      suppressors: [
+        {
+          id: 'sup-1',
+          vendor: 'Silencer Shop',
+          title: 'Diligent Defense Enticer S-Ti (.30 Cal, HUB 1.375x24)',
+          caliber: '.30 Cal',
+          material: 'Titanium',
+          hubSpec: '1.375x24 HUB',
+          barrelMin: '10.5" .300 BLK / 16" .308',
+          itemPrice: 549.00,
+          shipping: 0,
+          transferEst: 0,
+          freeShipping: true,
+          inStock: true,
+          mapProtected: true,
+          belowMap: false,
+          techNote: '6.75" length, 1.625" OD, 8.9 oz; Grade 5 Titanium tube with industry-standard 1.375x24 HUB rear mount threads.',
+          url: 'https://www.silencershop.com/'
+        },
+        {
+          id: 'sup-2',
+          vendor: 'Capitol Armory',
+          title: 'Otter Creek Labs Polonium K (5.56mm, HUB 1.375x24)',
+          caliber: '5.56 NATO',
+          material: 'Stainless Steel',
+          hubSpec: '1.375x24 HUB',
+          barrelMin: '10.3" 5.56 NATO',
+          itemPrice: 515.00,
+          shipping: 0,
+          transferEst: 0,
+          freeShipping: true,
+          inStock: true,
+          mapProtected: false,
+          belowMap: false,
+          techNote: '4.8" length, 1.625" OD, 11.5 oz; 17-4 heat-treated stainless steel with 1.375x24 HUB rear threads and full-auto rating.',
+          url: 'https://www.capitolarmory.com/'
+        },
+        {
+          id: 'sup-3',
+          vendor: 'Silencer Shop',
+          title: 'SilencerCo Omega 300 DTM (.30 Cal, HUB 1.375x24)',
+          caliber: '.30 Cal',
+          material: 'Titanium / Stellite / SS',
+          hubSpec: '1.375x24 HUB',
+          barrelMin: '8" .300 BLK / 10" 5.56 / 16" .308',
+          itemPrice: 679.00,
+          shipping: 0,
+          transferEst: 0,
+          freeShipping: true,
+          inStock: true,
+          mapProtected: true,
+          belowMap: true,
+          techNote: '7.09" length, 1.56" OD, 14.8 oz; Stellite blast baffle inside Titanium outer tube with Bravo/HUB 1.375x24 compatibility.',
+          url: 'https://www.silencershop.com/'
+        },
+        {
+          id: 'sup-4',
+          vendor: 'Capitol Armory',
+          title: 'CAT / ODB 718 (.30 Cal / .300 BLK, HUB 1.375x24)',
+          caliber: '.30 Cal',
+          material: 'Inconel',
+          hubSpec: '1.375x24 HUB',
+          barrelMin: 'No Barrel Length Restriction',
+          itemPrice: 1190.00,
+          shipping: 0,
+          transferEst: 0,
+          freeShipping: true,
+          inStock: true,
+          mapProtected: true,
+          belowMap: false,
+          techNote: '6.85" length, 1.60" OD, 16.2 oz; DMLS Inconel 718 low-backpressure Surge Bypass geometry with 1.375x24 HUB rear mount.',
+          url: 'https://www.capitolarmory.com/'
+        },
+        {
+          id: 'sup-5',
+          vendor: 'Silencer Shop',
+          title: 'Rugged Oculus22 (.22 LR Modular, 1/2x28 Direct Thread)',
+          caliber: '.22 LR',
+          material: 'Stainless Steel',
+          hubSpec: '1/2x28 Direct Thread',
+          barrelMin: 'No Barrel Length Restriction',
+          itemPrice: 410.00,
+          shipping: 0,
+          transferEst: 0,
+          freeShipping: true,
+          inStock: true,
+          mapProtected: true,
+          belowMap: false,
+          techNote: 'Modular 5.25" standard / 3.25" short configuration; 100% 17-4 stainless steel shielded baffles rated up to 5.7x28mm.',
+          url: 'https://www.silencershop.com/'
+        }
+      ]
+    };
+
+    // 6 Original Technical Reference & Buyer Guides
+    const GUIDES = [
+      {
+        id: 'hub-standard',
+        badge: 'Mounts & Threading',
+        title: 'HUB 1.375x24 Mount Compatibility & Blast Chamber Depth',
+        summary: 'How the universal 1.375"-24 TPI rear mount standard works and how to measure muzzle device overhang.',
+        body: `
+          <h2 class="text-xl font-bold text-ink">HUB 1.375x24 Mount Compatibility &amp; Blast Chamber Depth</h2>
+          <p>The <strong>1.375&Prime;&ndash;24 TPI</strong> internal rear thread pattern (commonly labeled <strong>HUB</strong> or <strong>Bravo</strong>) allows a single suppressor body to accept mounting adapters across multiple ecosystems—including Plan B / Rearden, KeyMo, ASR, Xeno, and Direct Thread.</p>
+          <h3 class="text-base font-semibold text-ink pt-2">Critical Fitment Measurement: Blast-Chamber Depth</h3>
+          <p>Even when both the suppressor and adapter share 1.375x24 HUB threads, you must verify <strong>blast-chamber depth</strong> (the distance from the rear face of the suppressor to the first blast baffle) against your muzzle device's forward protrusion:</p>
+          <ul class="list-disc pl-5 space-y-1.5 text-inkSub">
+            <li><strong>Compact adapters (e.g., Rearden Atlas, Xeno):</strong> Add minimal overall length, meaning long flash hiders or three-prong devices extend deeper into the blast chamber.</li>
+            <li><strong>Extended adapters (e.g., KeyMo, ASR):</strong> Move the muzzle device further rearward, providing extra clearance for longer brakes and flash hiders at the cost of additional length and weight.</li>
+            <li><strong>Check manufacturer specs:</strong> Always confirm both the adapter's overrun dimension and the suppressor's maximum muzzle-device depth before firing.</li>
+          </ul>
+        `
+      },
+      {
+        id: 'subsonic-cycling',
+        badge: 'Ammunition Physics',
+        title: 'Subsonic Velocity (<1,050 fps) & Semi-Auto Cycling Basics',
+        summary: 'Why barrel length changes muzzle velocity and how projectile weight affects bolt cycling.',
+        body: `
+          <h2 class="text-xl font-bold text-ink">Subsonic Velocity (&lt;1,050 fps) &amp; Semi-Auto Cycling Basics</h2>
+          <p>The speed of sound at standard sea-level temperatures (~68&deg;F / 20&deg;C) is roughly <strong>1,125 fps</strong>, dropping closer to <strong>1,050&ndash;1,080 fps</strong> in colder ambient air. Loads published under 1,050 fps maintain a reliable margin below the transonic threshold where supersonic crack occurs.</p>
+          <h3 class="text-base font-semibold text-ink pt-2">Barrel Length &amp; Gas Pressure Considerations</h3>
+          <ul class="list-disc pl-5 space-y-1.5 text-inkSub">
+            <li><strong>9mm Luger (147gr vs. 150gr/165gr):</strong> Standard 147gr loads can cross 1,100+ fps out of 8&Prime;&ndash;16&Prime; PCC barrels. Heavier 150gr&ndash;165gr projectiles stay subsonic across longer carbine barrels.</li>
+            <li><strong>.300 AAC Blackout (190gr&ndash;220gr):</strong> Subsonic loads generate significantly lower peak chamber pressure than supersonic 110gr&ndash;125gr loads. Pistol-length gas systems paired with fast-burning powder loads provide the most consistent bolt lock-back.</li>
+            <li><strong>.22 LR Subsonic (710 fps vs. 970&ndash;1,050 fps):</strong> Ultra-low-velocity ~710 fps loads are built for manual-action hosts; standard ~1,000&ndash;1,050 fps subsonic loads are typically required to cycle semi-auto blowback bolts.</li>
+          </ul>
+        `
+      },
+      {
+        id: 'true-otd-math',
+        badge: 'Pricing Methodology',
+        title: 'How Pre-Tax Landed Cost & CPR Math Works',
+        summary: 'Eliminating low-sticker / high-shipping distortion across ammunition, mounts, and NFA items.',
+        body: `
+          <h2 class="text-xl font-bold text-ink">How Pre-Tax Landed Cost &amp; CPR Math Works</h2>
+          <p>Traditional deal listings often sort strictly by base item price, allowing a listing with a $10 lower sticker price and a $24 shipping surcharge to outrank a free-shipping retailer that actually costs less at checkout.</p>
+          <div class="bg-obsidian border border-line rounded-lg p-4 font-mono text-xs space-y-1.5 text-ink">
+            <div>Ammo Pre-Tax Landed CPR = (Item Price + Shipping) &divide; Total Rounds</div>
+            <div>Mount Pre-Tax Landed Price = Unit Price + Shipping</div>
+            <div>Suppressor Pre-Tax Landed Price = Item Price + Shipping + Est. Dealer Transfer</div>
+          </div>
+          <p>Because sales and excise taxes vary by buyer shipping ZIP code and retailer nexus, HushScout displays <strong>Pre-Tax Landed Cost</strong> by default and provides an optional <strong>Est. Tax %</strong> field in the filter bar so you can dial in your local tax rate directly.</p>
+        `
+      },
+      {
+        id: 'mount-ecosystems',
+        badge: 'Hardware Comparison',
+        title: 'Quick-Detach Mount Ecosystems Compared',
+        summary: 'Trade-offs in weight, overall length, repeatability, and carbon lock across Plan B, KeyMo, ASR, and Xeno.',
+        body: `
+          <h2 class="text-xl font-bold text-ink">Quick-Detach Mount Ecosystems Compared</h2>
+          <p>Choosing between direct thread and a quick-detach taper mount comes down to whether a suppressor lives permanently on one host or moves across multiple firearms:</p>
+          <ul class="list-disc pl-5 space-y-1.5 text-inkSub">
+            <li><strong>Direct Thread (1/2x28, 5/8x24):</strong> Lightest and shortest possible configuration with zero sacrificial muzzle device cost. Best suited for dedicated hosts where periodic thread-tightness checks are part of your routine.</li>
+            <li><strong>Taper-Before-Threads (Plan B / Rearden, Xeno):</strong> Places a precision conical taper ahead of the threads, sealing carbon fouling away from the threads and preventing carbon lock without mechanical ratchets. Xeno uses left-hand external threads so removing the suppressor tightens rather than loosens the muzzle device.</li>
+            <li><strong>Mechanical Locking QD (KeyMo, ASR):</strong> Incorporates secondary locking collars or ratcheting detents for tactile lock-up confirmation, adding ~2&ndash;4 oz and ~0.7&Prime;&ndash;1.2&Prime; compared to minimalist taper mounts.</li>
+          </ul>
+        `
+      },
+      {
+        id: 'materials-barrels',
+        badge: 'Suppressor Metallurgy',
+        title: 'Suppressor Materials & Barrel Restrictions',
+        summary: 'Comparing Titanium, 17-4 Stainless Steel, and Inconel 718 for weight, heat tolerance, and firing schedules.',
+        body: `
+          <h2 class="text-xl font-bold text-ink">Suppressor Materials &amp; Barrel Restrictions</h2>
+          <p>Suppressor metallurgy dictates both weight at the end of the muzzle and minimum barrel length limits:</p>
+          <ul class="list-disc pl-5 space-y-1.5 text-inkSub">
+            <li><strong>Grade 5 Titanium:</strong> Highest strength-to-weight ratio (often 7&ndash;11 oz for full-size .30 cal cans). Ideal for bolt-action hunting rifles and moderate firing schedules; maximum operating temperature is typically ~800&deg;F before accelerated baffle erosion occurs.</li>
+            <li><strong>17-4 PH Stainless Steel:</strong> Durable, cost-effective, and tolerant of short-barrel blast pressures (commonly rated down to 10.3&Prime; 5.56 NATO) while weighing roughly 3&ndash;5 oz more than equivalent titanium designs.</li>
+            <li><strong>Inconel 718 / Stellite:</strong> Superalloys engineered for extreme heat and high-volume automatic or short-barrel supersonic firing schedules with minimal blast-baffle erosion.</li>
+          </ul>
+        `
+      },
+      {
+        id: 'map-pricing',
+        badge: 'Retailer Policies',
+        title: 'Understanding MAP Pricing & Cart-Only Deals',
+        summary: 'Why certain listings mask raw dollar figures and link directly to the merchant page.',
+        body: `
+          <h2 class="text-xl font-bold text-ink">Understanding MAP Pricing &amp; Cart-Only Deals</h2>
+          <p>Many manufacturers enforce <strong>Minimum Advertised Price (MAP)</strong> policies governing the lowest price a retailer or third-party search portal may publicly advertise on a listing page.</p>
+          <p>When a listing carries the <span class="text-amberWarn font-medium">MAP Restricted &mdash; Check Retailer</span> badge on HushScout.com, raw pricing is intentionally masked on the search card to respect manufacturer and partner feed rules. Clicking <strong>Check Retailer Price &nearr;</strong> takes you directly to the authorized merchant's product page.</p>
+        `
+      }
+    ];
+
+    // Legal & Disclosure Documents
+    const LEGAL_DOCS = {
+      affiliate: `
+        <h2 class="text-xl font-bold text-ink">FTC Affiliate &amp; Partner Disclosure</h2>
+        <p><strong>HushScout.com</strong> is operated by <strong>HushScout LLC</strong> (4539 N 22nd St, Ste R, Phoenix, AZ 85016). When you click outbound retailer links or complete qualifying purchases through partner links on this portal, HushScout LLC may receive an affiliate commission or referral fee at zero additional cost to you.</p>
+        <p>Search results on HushScout.com are ordered strictly by objective pricing and technical specification filters rather than pay-to-rank manipulation or third-party sentiment scores. Where a manufacturer enforces Minimum Advertised Price (MAP) policies, pricing is masked or labeled accordingly.</p>
+      `,
+      privacy: `
+        <h2 class="text-xl font-bold text-ink">Privacy Policy</h2>
+        <p><strong>Effective Date:</strong> December 2026 &bull; <strong>Operator:</strong> HushScout LLC, 4539 N 22nd St, Ste R, Phoenix, AZ 85016.</p>
+        <p>HushScout.com is designed around strict data minimization. You can search, filter, and compare all listings without creating an account or submitting personal details.</p>
+        <p>If you voluntarily submit an email address to subscribe to a price-drop or restock alert, we store and use that email address solely to deliver requested notifications and service updates. Every automated email includes a one-click unsubscribe link and our business mailing address (4539 N 22nd St, Ste R, Phoenix, AZ 85016). We do not sell or rent user email addresses.</p>
+        <p>For privacy inquiries or data deletion requests, contact <a href="mailto:admin@hushscout.com" class="text-accent underline">admin@hushscout.com</a>.</p>
+      `,
+      terms: `
+        <h2 class="text-xl font-bold text-ink">Terms of Use</h2>
+        <p><strong>1. Informational Portal Only:</strong> HushScout.com provides informational price comparison, search, and technical compatibility reference tools. HushScout LLC is not a licensed firearms dealer (FFL) or Special Occupational Taxpayer (SOT) and does not sell, transfer, or ship firearms, ammunition, or NFA-regulated items directly.</p>
+        <p><strong>2. Age &amp; Legal Eligibility (18+ / 21+ &amp; NFA):</strong> Users must comply with all applicable federal, state, and local laws. Under federal law, purchasers must be at least <strong>21 years of age</strong> to acquire suppressors (NFA items) or handgun ammunition from a licensed dealer, and at least <strong>18 years of age</strong> to purchase rifle or rimfire ammunition. State and local restrictions apply to suppressors and ammunition shipments and are verified by the selling retailer at checkout.</p>
+        <p><strong>3. Pricing &amp; Compatibility Verification:</strong> Default figures represent Pre-Tax Landed Cost (item price plus standard shipping and estimated dealer transfer where applicable) and exclude buyer-specific sales or excise taxes unless estimated by the user. Always verify hardware thread pitches, blast-chamber clearances, and barrel length ratings with the manufacturer before purchase or use.</p>
+      `,
+      about: `
+        <h2 class="text-xl font-bold text-ink">About &amp; Contact</h2>
+        <p><strong>HushScout.com</strong> is an independent web search and technical compatibility portal operated by <strong>HushScout LLC</strong> (an Arizona limited liability company), built to help buyers compare landed pricing across subsonic ammunition, HUB 1.375x24 mounts, and suppressors without third-party rating clutter.</p>
+        <div class="bg-obsidian border border-line rounded-lg p-4 space-y-1.5 text-ink">
+          <div><strong>Operating Entity:</strong> HushScout LLC</div>
+          <div><strong>Business Address:</strong> 4539 N 22nd St, Ste R, Phoenix, AZ 85016</div>
+          <div><strong>General &amp; Support:</strong> <a href="mailto:admin@hushscout.com" class="text-accent underline">admin@hushscout.com</a></div>
+          <div><strong>Retailer Feeds &amp; Partnerships:</strong> <a href="mailto:deals@hushscout.com" class="text-accent underline">deals@hushscout.com</a></div>
+        </div>
+      `
+    };
+
+    let activeTab = 'ammo';
+    let currentFilteredRows = [];
+
+    function getTaxMultiplier() {
+      const raw = parseFloat(document.getElementById('filter-tax-rate').value);
+      if (isNaN(raw) || raw <= 0) return 1;
+      return 1 + Math.min(raw, 25) / 100;
+    }
+
+    function getBasePreTaxLanded(item, tab) {
+      if (tab === 'ammo') return item.itemPrice + item.shipping;
+      if (tab === 'mounts') return item.unitPrice + item.shipping;
+      return item.itemPrice + item.shipping + (item.transferEst || 0);
+    }
+
+    function getEffectiveLanded(item, tab) {
+      return getBasePreTaxLanded(item, tab) * getTaxMultiplier();
+    }
+
+    function getUnitMetric(item, tab) {
+      const landed = getEffectiveLanded(item, tab);
+      if (tab === 'ammo') {
+        const perRoundDollars = landed / item.rounds;
+        if (perRoundDollars >= 1.0) {
+          return { value: perRoundDollars, label: `$${perRoundDollars.toFixed(2)} / rd` };
+        }
+        return { value: perRoundDollars, label: `${(perRoundDollars * 100).toFixed(1)}&cent; / rd` };
+      }
+      return { value: landed, label: `$${landed.toFixed(2)}` };
+    }
+
+    function switchTab(tab) {
+      activeTab = tab;
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        const isSelected = btn.id === `tab-${tab}`;
+        btn.setAttribute('aria-selected', String(isSelected));
+        btn.className = isSelected
+          ? 'tab-btn p-4 rounded-xl border border-accent bg-panelAlt text-left transition'
+          : 'tab-btn p-4 rounded-xl border border-line bg-panel hover:border-accent/50 text-left transition';
+      });
+      document.getElementById('suppressor-compliance-banner').classList.toggle('hidden', tab !== 'suppressors');
+      populateSecondaryFilter();
+      renderListings();
+    }
+
+    function populateSecondaryFilter() {
+      const label = document.getElementById('filter-secondary-label');
+      const select = document.getElementById('filter-secondary');
+      const items = CATALOG[activeTab] || [];
+
+      if (activeTab === 'ammo') {
+        label.textContent = 'Caliber Group';
+        const calibers = [...new Set(items.map((i) => i.caliber))];
+        select.innerHTML =
+          `<option value="ALL">All Subsonic Calibers (${items.length})</option>` +
+          calibers.map((c) => `<option value="${c}">${c}</option>`).join('');
+      } else if (activeTab === 'mounts') {
+        label.textContent = 'Mount Ecosystem';
+        const ecosystems = [...new Set(items.map((i) => i.ecosystem))];
+        select.innerHTML =
+          `<option value="ALL">All Mount Ecosystems (${items.length})</option>` +
+          ecosystems.map((e) => `<option value="${e}">${e}</option>`).join('');
+      } else {
+        label.textContent = 'Caliber / Material';
+        const calibers = [...new Set(items.map((i) => i.caliber))];
+        const materials = [...new Set(items.map((i) => i.material))];
+        select.innerHTML =
+          `<option value="ALL">All Suppressors (${items.length})</option>` +
+          `<optgroup label="Caliber Rating">` +
+          calibers.map((c) => `<option value="cal:${c}">${c}</option>`).join('') +
+          `</optgroup><optgroup label="Tube / Baffle Material">` +
+          materials.map((m) => `<option value="mat:${m}">${m}</option>`).join('') +
+          `</optgroup>`;
+      }
+    }
+
+    function resetFilters() {
+      document.getElementById('filter-search').value = '';
+      document.getElementById('filter-secondary').value = 'ALL';
+      document.getElementById('sort-by').value = 'true_unit';
+      document.getElementById('filter-tax-rate').value = '0';
+      document.getElementById('filter-free-ship').checked = false;
+      renderListings();
+    }
+
+    function renderListings() {
+      const q = document.getElementById('filter-search').value.trim().toLowerCase();
+      const sec = document.getElementById('filter-secondary').value;
+      const sortBy = document.getElementById('sort-by').value;
+      const freeShipOnly = document.getElementById('filter-free-ship').checked;
+      const taxRate = parseFloat(document.getElementById('filter-tax-rate').value) || 0;
+      const hasTax = taxRate > 0;
+
+      document.getElementById('pricing-basis-note').textContent = hasTax
+        ? `Est. Post-Tax Landed Cost (incl. ${taxRate.toFixed(1)}% user tax est. + Shipping + Est. Transfer)`
+        : 'Pre-Tax Landed Cost = Item + Shipping + Est. Transfer (excl. buyer sales/excise tax)';
+
+      let rows = [...CATALOG[activeTab]].filter((item) => {
+        if (freeShipOnly && !item.freeShipping) return false;
+
+        if (sec !== 'ALL') {
+          if (activeTab === 'ammo' && item.caliber !== sec) return false;
+          if (activeTab === 'mounts' && item.ecosystem !== sec) return false;
+          if (activeTab === 'suppressors') {
+            if (sec.startsWith('cal:') && item.caliber !== sec.slice(4)) return false;
+            if (sec.startsWith('mat:') && item.material !== sec.slice(4)) return false;
+          }
+        }
+
+        if (q) {
+          const searchable = [
+            item.vendor,
+            item.title,
+            item.caliber,
+            item.grain,
+            item.fps,
+            item.ecosystem,
+            item.thread,
+            item.material,
+            item.hubSpec,
+            item.barrelMin,
+            item.techNote
+          ]
+            .filter(Boolean)
+            .join(' ')
+            .toLowerCase();
+          if (!searchable.includes(q)) return false;
+        }
+
+        return true;
+      });
+
+      // Conservative MAP sorting: place belowMap items below priced listings so masked prices never distort numeric sort order
+      rows.sort((a, b) => {
+        if (sortBy === 'vendor_asc') return a.vendor.localeCompare(b.vendor);
+        if (a.belowMap && !b.belowMap) return 1;
+        if (!a.belowMap && b.belowMap) return -1;
+        if (a.belowMap && b.belowMap) return a.vendor.localeCompare(b.vendor);
+        if (sortBy === 'landed_price') return getEffectiveLanded(a, activeTab) - getEffectiveLanded(b, activeTab);
+        return getUnitMetric(a, activeTab).value - getUnitMetric(b, activeTab).value;
+      });
+
+      currentFilteredRows = rows;
+      document.getElementById('results-count').textContent = `Showing ${rows.length} verified listing${rows.length === 1 ? '' : 's'}`;
+      const grid = document.getElementById('listings-grid');
+
+      if (!rows.length) {
+        grid.innerHTML = `
+          <div class="bg-panel border border-line rounded-xl p-8 text-center space-y-2">
+            <div class="text-sm font-medium text-inkSub">No matching listings for the current filter combination.</div>
+            <button type="button" onclick="resetFilters()" class="text-xs text-accent hover:underline">Clear all filters</button>
+          </div>`;
+        return;
+      }
+
+      grid.innerHTML = rows
+        .map((item, idx) => {
+          const basePrice = item.itemPrice ?? item.unitPrice;
+          const landed = getEffectiveLanded(item, activeTab);
+          const unit = getUnitMetric(item, activeTab);
+          const costTag = hasTax ? `Est. Post-Tax (${taxRate.toFixed(1)}%)` : 'Pre-Tax Landed';
+
+          const specBadges =
+            activeTab === 'ammo'
+              ? [item.caliber, item.grain, item.fps, `${item.rounds} rds`]
+              : activeTab === 'mounts'
+              ? [item.ecosystem, item.thread]
+              : [item.caliber, item.material, item.hubSpec, `Min Barrel: ${item.barrelMin}`];
+
+          const subBreakdown = item.belowMap
+            ? 'Price masked per manufacturer MAP policy'
+            : activeTab === 'suppressors'
+            ? `Item $${basePrice.toFixed(2)} + $${item.shipping.toFixed(2)} ship + $${(item.transferEst || 0).toFixed(0)} transfer`
+            : `Item $${basePrice.toFixed(2)} &bull; Total $${landed.toFixed(2)}`;
+
+          const priceDisplayHtml = item.belowMap
+            ? `<div class="text-base font-mono font-semibold text-amberWarn">Check Retailer Price</div>`
+            : `<div class="text-xl font-mono font-bold text-emeraldSignal">${unit.label} <span class="text-xs font-sans font-medium text-inkMuted">${costTag}</span></div>`;
+
+          const mapBadgeHtml = item.belowMap
+            ? `<span class="text-amberWarn bg-amberWarn/10 border border-amberWarn/30 px-2 py-0.5 rounded-md font-medium">MAP Restricted &mdash; Check Retailer</span>`
+            : item.mapProtected
+            ? `<span class="text-inkSub bg-chip border border-line px-2 py-0.5 rounded-md font-medium">MAP Compliant</span>`
+            : '';
+
+          return `
+            <article class="bg-panel border border-line hover:border-accent/50 rounded-xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 transition">
+              <div class="space-y-2.5 max-w-3xl">
+                <div class="flex flex-wrap items-center gap-2 text-xs">
+                  <span class="font-semibold text-ink bg-panelAlt border border-line px-2.5 py-0.5 rounded-md">${item.vendor}</span>
+                  ${item.inStock ? `<span class="text-emeraldSignal bg-emeraldSignal/10 border border-emeraldSignal/30 px-2 py-0.5 rounded-md font-medium">In Stock</span>` : ''}
+                  ${
+                    item.freeShipping
+                      ? `<span class="text-accent bg-accent/10 border border-accent/30 px-2 py-0.5 rounded-md font-medium">Free Shipping</span>`
+                      : `<span class="text-inkMuted">+$${item.shipping.toFixed(2)} shipping</span>`
+                  }
+                  ${mapBadgeHtml}
+                </div>
+
+                <h2 class="text-base sm:text-lg font-semibold text-ink leading-snug">${item.title}</h2>
+
+                <div class="flex flex-wrap gap-1.5">
+                  ${specBadges
+                    .map(
+                      (s) =>
+                        `<span class="text-xs font-mono bg-chip border border-line text-inkSub px-2 py-0.5 rounded">${s}</span>`
+                    )
+                    .join('')}
+                </div>
+
+                <p class="text-xs text-inkSub bg-chip border border-line/80 rounded-lg px-3 py-2 leading-relaxed">
+                  <span class="font-semibold text-ink">Technical Spec:</span> ${item.techNote}
+                </p>
+              </div>
+
+              <div class="lg:text-right flex lg:flex-col items-center lg:items-end justify-between gap-3 shrink-0 border-t lg:border-t-0 border-line pt-3 lg:pt-0">
+                <div>
+                  ${priceDisplayHtml}
+                  <div class="text-xs text-inkMuted mt-0.5">${subBreakdown}</div>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button type="button" data-row-index="${idx}" onclick="openAlertByIndex(this)"
+                    class="px-3.5 py-2 rounded-lg bg-panelAlt border border-line hover:border-accent text-xs font-medium text-ink transition">
+                    Set Alert
+                  </button>
+                  <a href="${item.url}" target="_blank" rel="noopener noreferrer sponsored"
+                    class="px-4 py-2 rounded-lg bg-accent text-accentFg hover:opacity-95 text-xs font-bold transition">
+                    ${item.belowMap ? 'Check Retailer Price &nearr;' : 'Go to Deal &nearr;'}
+                  </a>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    // View & Hash Deep-Link Router
+    function navigateHash(hash, event) {
+      if (event) event.preventDefault();
+      if (window.location.hash !== hash) {
+        history.replaceState(null, '', hash);
+      }
+      applyHashRoute(hash);
+    }
+
+    function applyHashRoute(rawHash) {
+      const hash = (rawHash || window.location.hash || '#ammo').toLowerCase();
+
+      if (hash === '#guides') {
+        setActiveMainView('guides');
+        if (!document.getElementById('guide-article').innerHTML) {
+          renderGuidesNav();
+          showGuide(GUIDES[0].id);
+        }
+        return;
+      }
+
+      if (hash.startsWith('#legal')) {
+        setActiveMainView('legal');
+        const docKey = hash.replace('#legal-', '').replace('#legal', '') || 'affiliate';
+        showLegalDoc(docKey);
+        return;
+      }
+
+      setActiveMainView('portal');
+      if (hash === '#mounts') {
+        switchTab('mounts');
+      } else if (hash === '#suppressors') {
+        switchTab('suppressors');
+      } else {
+        switchTab('ammo');
+      }
+    }
+
+    function setActiveMainView(view) {
+      document.getElementById('view-portal').classList.toggle('hidden', view !== 'portal');
+      document.getElementById('view-guides').classList.toggle('hidden', view !== 'guides');
+      document.getElementById('view-legal').classList.toggle('hidden', view !== 'legal');
+
+      document.querySelectorAll('.nav-link').forEach((link) => {
+        const isActive = link.id === `nav-${view}`;
+        link.className = isActive
+          ? 'nav-link px-3.5 py-2 rounded-lg bg-accent/15 text-accent border border-accent/35 font-medium transition'
+          : 'nav-link px-3.5 py-2 rounded-lg text-inkSub border border-transparent hover:bg-panelAlt transition';
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Guides Navigation & Renderer
+    function renderGuidesNav() {
+      const nav = document.getElementById('guides-nav');
+      nav.innerHTML = GUIDES.map(
+        (g) => `
+          <button type="button" data-guide-id="${g.id}" onclick="showGuide('${g.id}')"
+            class="guide-btn w-full text-left p-3.5 rounded-xl border border-line bg-panel hover:border-accent/50 transition">
+            <div class="text-[11px] font-mono uppercase tracking-wider text-accent">${g.badge}</div>
+            <div class="text-sm font-semibold text-ink mt-0.5">${g.title}</div>
+            <div class="text-xs text-inkMuted mt-1">${g.summary}</div>
+          </button>
+        `
+      ).join('');
+    }
+
+    function showGuide(id) {
+      const guide = GUIDES.find((g) => g.id === id) || GUIDES[0];
+      document.getElementById('guide-article').innerHTML = guide.body;
+      document.querySelectorAll('.guide-btn').forEach((btn) => {
+        const isSelected = btn.getAttribute('data-guide-id') === guide.id;
+        btn.className = isSelected
+          ? 'guide-btn w-full text-left p-3.5 rounded-xl border border-accent bg-panelAlt transition'
+          : 'guide-btn w-full text-left p-3.5 rounded-xl border border-line bg-panel hover:border-accent/50 transition';
+      });
+    }
+
+    function showLegalDoc(key) {
+      const activeKey = LEGAL_DOCS[key] ? key : 'affiliate';
+      document.getElementById('legal-content').innerHTML = LEGAL_DOCS[activeKey];
+      document.querySelectorAll('.legal-tab').forEach((btn) => {
+        const isSelected = btn.getAttribute('data-legal-key') === activeKey;
+        btn.className = isSelected
+          ? 'legal-tab px-3.5 py-2 rounded-lg bg-panelAlt border border-accent/50 text-accent text-xs font-medium transition'
+          : 'legal-tab px-3.5 py-2 rounded-lg bg-panel border border-line text-inkSub hover:border-accent/50 text-xs font-medium transition';
+      });
+    }
+
+    // LocalStorage Alert Persistence + Backend Hook
+    function loadSavedAlerts() {
+      try {
+        return JSON.parse(localStorage.getItem(window.HUSHSCOUT_CONFIG.storageKey) || '[]');
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveAlertsList(list) {
+      try {
+        localStorage.setItem(window.HUSHSCOUT_CONFIG.storageKey, JSON.stringify(list));
+      } catch (e) {
+        // Ignore storage quota restrictions
+      }
+      updateAlertsBadge();
+    }
+
+    function updateAlertsBadge() {
+      const count = loadSavedAlerts().length;
+      document.getElementById('active-alerts-badge').textContent = String(count);
+    }
+
+    let pendingAlertItem = null;
+
+    function openAlertByIndex(buttonEl) {
+      const idx = Number(buttonEl.getAttribute('data-row-index'));
+      const item = currentFilteredRows[idx];
+      if (!item) return;
+
+      pendingAlertItem = item;
+      const baseLanded = getBasePreTaxLanded(item, activeTab);
+      document.getElementById('alert-item-title').textContent = item.title;
+      document.getElementById('alert-item-meta').textContent = item.belowMap
+        ? `${item.vendor} • MAP Restricted Item`
+        : `${item.vendor} • Current Pre-Tax Landed: $${baseLanded.toFixed(2)}`;
+      document.getElementById('alert-target-price').value = (baseLanded * 0.92).toFixed(2);
+      document.getElementById('alert-feedback').classList.add('hidden');
+      document.getElementById('alert-modal').classList.remove('hidden');
+    }
+
+    function closeAlertModal() {
+      document.getElementById('alert-modal').classList.add('hidden');
+    }
+
+    async function submitAlert(e) {
+      e.preventDefault();
+      if (!pendingAlertItem) return;
+
+      const email = document.getElementById('alert-email').value.trim().toLowerCase();
+      const targetPrice = Number(document.getElementById('alert-target-price').value);
+      const triggerSelect = document.getElementById('alert-trigger-type');
+      const triggerCode = triggerSelect.value;
+      const triggerLabel = triggerSelect.selectedOptions[0].text;
+
+      const record = {
+        id: `${pendingAlertItem.id}-${email}-${triggerCode}`,
+        itemId: pendingAlertItem.id,
+        itemTitle: pendingAlertItem.title,
+        vendor: pendingAlertItem.vendor,
+        email,
+        targetPrice: Number(targetPrice.toFixed(2)),
+        triggerCode,
+        triggerLabel,
+        createdAt: new Date().toISOString()
+      };
+
+      const existing = loadSavedAlerts().filter((a) => a.id !== record.id);
+      existing.unshift(record);
+      saveAlertsList(existing);
+
+      if (window.HUSHSCOUT_CONFIG.alertEndpoint) {
+        try {
+          await fetch(window.HUSHSCOUT_CONFIG.alertEndpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(record)
+          });
+        } catch (err) {
+          // Local copy preserved even if offline
+        }
+      }
+
+      document.getElementById('alert-feedback-summary').textContent =
+        `Alert active for ${email}: "${record.itemTitle}" (${triggerLabel} at $${record.targetPrice.toFixed(2)} pre-tax).`;
+      document.getElementById('alert-feedback').classList.remove('hidden');
+    }
+
+    function openAlertsDrawer() {
+      renderAlertsDrawerList();
+      document.getElementById('alerts-drawer').classList.remove('hidden');
+    }
+
+    function closeAlertsDrawer() {
+      document.getElementById('alerts-drawer').classList.add('hidden');
+    }
+
+    function removeSavedAlert(id) {
+      const updated = loadSavedAlerts().filter((a) => a.id !== id);
+      saveAlertsList(updated);
+      renderAlertsDrawerList();
+    }
+
+    function renderAlertsDrawerList() {
+      const container = document.getElementById('alerts-drawer-list');
+      const list = loadSavedAlerts();
+      if (!list.length) {
+        container.innerHTML = `<div class="text-center py-8 text-xs text-inkMuted">No active alerts yet. Click "Set Alert" on any listing to track price drops or restocks.</div>`;
+        return;
+      }
+      container.innerHTML = list
+        .map(
+          (a) => `
+          <div class="bg-obsidian border border-line rounded-lg p-3.5 flex items-start justify-between gap-3">
+            <div class="space-y-1">
+              <div class="text-xs font-semibold text-ink">${a.itemTitle}</div>
+              <div class="text-[11px] text-inkMuted">${a.vendor} &bull; ${a.triggerLabel} at <span class="font-mono text-emeraldSignal">$${Number(a.targetPrice).toFixed(2)}</span></div>
+              <div class="text-[11px] font-mono text-inkMuted">${a.email}</div>
+            </div>
+            <button type="button" onclick="removeSavedAlert('${a.id.replace(/'/g, "\\'")}')"
+              class="text-xs text-inkSub hover:text-amberWarn px-2 py-1 rounded border border-line hover:border-amberWarn/50 shrink-0">
+              Remove
+            </button>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeAlertModal();
+        closeAlertsDrawer();
+      }
+    });
+    document.getElementById('alert-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'alert-modal') closeAlertModal();
+    });
+    document.getElementById('alerts-drawer').addEventListener('click', (e) => {
+      if (e.target.id === 'alerts-drawer') closeAlertsDrawer();
+    });
+    window.addEventListener('hashchange', () => applyHashRoute(window.location.hash));
+
+    // Initialize Application
+    updateAlertsBadge();
+    applyHashRoute(window.location.hash || '#ammo');
+  </script>
+</body>
+</html>
