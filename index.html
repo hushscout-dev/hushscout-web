@@ -330,7 +330,7 @@
       <div id="alerts-drawer-list" class="overflow-y-auto space-y-2.5 flex-1 pr-1"></div>
 
       <div class="flex items-center justify-between gap-3 border-t border-line pt-3 text-xs text-inkMuted">
-        <span>Stored locally &amp; synced when backend endpoint is active</span>
+        <span>Synced with Cloudflare D1 (hushscout-db)</span>
         <button type="button" onclick="closeAlertsDrawer()" class="px-4 py-2 rounded-lg bg-panelAlt border border-line text-ink hover:border-accent">Close</button>
       </div>
     </div>
@@ -354,288 +354,176 @@
   </footer>
 
   <script>
-    // Production Deployment Configuration Hook (Connect Supabase/Neon + Resend API endpoint here)
+    // Cloudflare D1 API Configuration
     window.HUSHSCOUT_CONFIG = {
-      alertEndpoint: null, // e.g., 'https://api.hushscout.com/v1/alerts'
+      listingsEndpoint: '/api/listings',
+      alertEndpoint: '/api/alerts',
       storageKey: 'hushscout_saved_alerts_v1'
     };
 
-    // 16 Neutral Retailer Listings (Strictly Objective Specs & Landed Cost Math — Zero Crowd Ratings/Sentiment)
-    const CATALOG = {
+    // Fallback seed data used only if /api/listings is unreachable
+    const FALLBACK_CATALOG = {
       ammo: [
         {
           id: 'ammo-1',
-          vendor: 'True Shot Ammo',
-          title: 'Federal Syntech Range 9mm 147gr TSJ Subsonic (500 rd Case)',
-          caliber: '9mm Luger',
+          vertical: 'ammo',
+          vendor: 'MidwayUSA',
+          title: 'Federal American Eagle 9mm Luger 147gr FMJ Subsonic (50 rd)',
+          caliber: '9mm',
           grain: '147gr',
           fps: '1,000 fps (Subsonic)',
-          rounds: 500,
-          itemPrice: 129.95,
+          rounds: 50,
+          itemPrice: 15.99,
           shipping: 0,
+          transferEst: 0,
           freeShipping: true,
           inStock: true,
           mapProtected: false,
           belowMap: false,
-          techNote: 'Total Synthetic Jacket (TSJ) flat-nose projectile; lead-free primer and clean-burning propellant formulated to minimize suppressor baffle fouling.',
-          url: 'https://www.trueshotammo.com/'
+          techNote: 'Flat-nose 147gr subsonic load; clean burning for suppressed pistol/PCC use.',
+          url: 'https://www.midwayusa.com'
         },
         {
           id: 'ammo-2',
-          vendor: 'Discreet Ballistics',
-          title: '.300 AAC Blackout 220gr Selous Subsonic (200 rd Case)',
+          vertical: 'ammo',
+          vendor: 'Brownells',
+          title: 'Hornady Subsonic .300 Blackout 190gr Sub-X (20 rd)',
           caliber: '.300 BLK',
-          grain: '220gr',
-          fps: '1,020 fps (Subsonic)',
-          rounds: 200,
-          itemPrice: 189.99,
-          shipping: 0,
-          freeShipping: true,
-          inStock: true,
-          mapProtected: true,
-          belowMap: false,
-          techNote: 'Low-flash propellant load tuned for 9" to 16" barrels; full-power gas port pressure curve for reliable bolt lock-back on semi-auto hosts.',
-          url: 'https://discreetballistics.com/'
-        },
-        {
-          id: 'ammo-3',
-          vendor: 'Palmetto State Armory',
-          title: 'CCI Quiet-22 .22 LR 40gr Segmented HP Subsonic (300 rd Brick)',
-          caliber: '.22 LR',
-          grain: '40gr',
-          fps: '710 fps (Subsonic)',
-          rounds: 300,
-          itemPrice: 26.99,
-          shipping: 0,
-          freeShipping: true,
-          inStock: true,
-          mapProtected: false,
-          belowMap: false,
-          techNote: '710 fps muzzle velocity; engineered for bolt-action, lever-action, and single-shot rimfire hosts (standard semi-auto springs may require manual cycling).',
-          url: 'https://palmettostatearmory.com/'
-        },
-        {
-          id: 'ammo-4',
-          vendor: 'Underwood Ammo',
-          title: '.300 AAC Blackout 220gr Sierra MatchKing HPBT Subsonic (100 rd Pack)',
-          caliber: '.300 BLK',
-          grain: '220gr',
-          fps: '1,025 fps (Subsonic)',
-          rounds: 100,
-          itemPrice: 99.99,
-          shipping: 15.00,
+          grain: '190gr',
+          fps: '1,050 fps (Subsonic)',
+          rounds: 20,
+          itemPrice: 27.99,
+          shipping: 9.95,
+          transferEst: 0,
           freeShipping: false,
           inStock: true,
           mapProtected: false,
           belowMap: false,
-          techNote: 'Flash-suppressed powder blend; 1:7 or 1:8 twist barrel recommended for full 220gr projectile stabilization.',
-          url: 'https://underwoodammo.com/'
-        },
-        {
-          id: 'ammo-5',
-          vendor: 'Phantom Defense',
-          title: '9mm Luger 150gr Subsonic Match Flat Point (250 rd Pack)',
-          caliber: '9mm Luger',
-          grain: '150gr',
-          fps: '930 fps (Subsonic)',
-          rounds: 250,
-          itemPrice: 74.50,
-          shipping: 0,
-          freeShipping: true,
-          inStock: true,
-          mapProtected: false,
-          belowMap: false,
-          techNote: 'Heavy 150gr projectile stays reliably subsonic in both 4.5" pistol barrels and 8"+ PCC barrels without supersonic crack.',
-          url: 'https://phantomdefense.co/'
-        },
-        {
-          id: 'ammo-6',
-          vendor: 'Hornady',
-          title: '.338 ARC 307gr SUB-X Subsonic (20 rd Box)',
-          caliber: '.338 ARC',
-          grain: '307gr',
-          fps: '1,050 fps (Subsonic)',
-          rounds: 20,
-          itemPrice: 31.99,
-          shipping: 0,
-          freeShipping: true,
-          inStock: true,
-          mapProtected: true,
-          belowMap: false,
-          techNote: '307gr Flex Tip Sub-X projectile engineered for reliable expansion at subsonic velocities; optimized for 1:8 twist .338 ARC gas and bolt hosts.',
-          url: 'https://www.hornady.com/'
+          techNote: 'Expanding Sub-X projectile tuned for reliable semi-auto cycling.',
+          url: 'https://www.brownells.com'
         }
       ],
       mounts: [
         {
           id: 'mount-1',
+          vertical: 'hub_mount',
           vendor: 'Rearden Mfg',
           title: 'Atlas HUB (1.375x24) Taper Mount Adapter — Nitride',
           ecosystem: 'Plan B / Rearden',
           thread: '1.375x24 HUB',
           unitPrice: 75.00,
           shipping: 6.00,
+          transferEst: 0,
           freeShipping: false,
           inStock: true,
           mapProtected: false,
           belowMap: false,
-          techNote: '17-4 PH stainless steel with black nitride finish; adds 0.35" overall length. Verify blast-chamber depth against muzzle device overrun.',
-          url: 'https://www.reardenmfg.com/'
+          techNote: 'Adds 0.35" overall length; verify blast-chamber depth against muzzle device overrun.',
+          url: 'https://www.reardenmfg.com'
         },
         {
           id: 'mount-2',
-          vendor: 'Primary Arms',
-          title: 'SilencerCo Bravo Direct Thread Mount 5/8x24 (1.375x24 HUB)',
-          ecosystem: 'Direct Thread (HUB)',
-          thread: '5/8x24 to 1.375x24 HUB',
-          unitPrice: 89.00,
-          shipping: 0,
-          freeShipping: true,
-          inStock: true,
-          mapProtected: true,
-          belowMap: true,
-          techNote: 'Direct-thread HUB rear mount for .30 cal / 5/8x24 barrels; minimal added length and weight for dedicated host setups.',
-          url: 'https://www.primaryarms.com/'
-        },
-        {
-          id: 'mount-3',
-          vendor: 'Brownells',
-          title: 'Dead Air KeyMo Adapter — Bravo / HUB (1.375x24)',
-          ecosystem: 'KeyMo',
-          thread: '1.375x24 HUB',
-          unitPrice: 219.99,
-          shipping: 0,
-          freeShipping: true,
-          inStock: true,
-          mapProtected: true,
-          belowMap: false,
-          techNote: 'Ratcheting QD mount compatible with KeyMo flash hiders and brakes; fits standard 1.375x24 HUB rear suppressor threads.',
-          url: 'https://www.brownells.com/'
-        },
-        {
-          id: 'mount-4',
-          vendor: 'SilencerCo',
-          title: 'Bravo ASR Mount (1.375x24 HUB)',
-          ecosystem: 'ASR',
-          thread: '1.375x24 HUB',
-          unitPrice: 145.00,
-          shipping: 9.95,
-          freeShipping: false,
-          inStock: true,
-          mapProtected: true,
-          belowMap: false,
-          techNote: 'Active Spring Retention locking collar; fits Omega 300, Hybrid 46, Scythe-Ti, and third-party 1.375x24 HUB suppressors.',
-          url: 'https://silencerco.com/'
-        },
-        {
-          id: 'mount-5',
+          vertical: 'hub_mount',
           vendor: 'MidwayUSA',
           title: 'Dead Air Xeno Adapter — 1.375x24 HUB Left-Hand Taper',
           ecosystem: 'Xeno',
           thread: '1.375x24 HUB',
           unitPrice: 129.99,
           shipping: 0,
+          transferEst: 0,
           freeShipping: true,
           inStock: true,
           mapProtected: false,
           belowMap: false,
-          techNote: 'Left-hand external threads prevent mount loosening when removing suppressor from barrel; lightweight 1.375x24 HUB interface.',
-          url: 'https://www.midwayusa.com/'
+          techNote: 'Left-hand external threads prevent mount loosening when removing suppressor from barrel.',
+          url: 'https://www.midwayusa.com'
         }
       ],
       suppressors: [
         {
           id: 'sup-1',
-          vendor: 'Silencer Shop',
-          title: 'Diligent Defense Enticer S-Ti (.30 Cal, HUB 1.375x24)',
+          vertical: 'suppressor',
+          vendor: 'SilencerCo',
+          title: 'Omega 300 DTM (.30 Cal HUB Suppressor)',
           caliber: '.30 Cal',
-          material: 'Titanium',
+          material: 'Titanium / Stellite / Stainless',
           hubSpec: '1.375x24 HUB',
-          barrelMin: '10.5" .300 BLK / 16" .308',
-          itemPrice: 549.00,
+          barrelMin: '10" .300 BLK / 16" .308',
+          itemPrice: 849.00,
           shipping: 0,
           transferEst: 0,
           freeShipping: true,
           inStock: true,
           mapProtected: true,
           belowMap: false,
-          techNote: '6.75" length, 1.625" OD, 8.9 oz; Grade 5 Titanium tube with industry-standard 1.375x24 HUB rear mount threads.',
-          url: 'https://www.silencershop.com/'
-        },
-        {
-          id: 'sup-2',
-          vendor: 'Capitol Armory',
-          title: 'Otter Creek Labs Polonium K (5.56mm, HUB 1.375x24)',
-          caliber: '5.56 NATO',
-          material: 'Stainless Steel',
-          hubSpec: '1.375x24 HUB',
-          barrelMin: '10.3" 5.56 NATO',
-          itemPrice: 515.00,
-          shipping: 0,
-          transferEst: 0,
-          freeShipping: true,
-          inStock: true,
-          mapProtected: false,
-          belowMap: false,
-          techNote: '4.8" length, 1.625" OD, 11.5 oz; 17-4 heat-treated stainless steel with 1.375x24 HUB rear threads and full-auto rating.',
-          url: 'https://www.capitolarmory.com/'
-        },
-        {
-          id: 'sup-3',
-          vendor: 'Silencer Shop',
-          title: 'SilencerCo Omega 300 DTM (.30 Cal, HUB 1.375x24)',
-          caliber: '.30 Cal',
-          material: 'Titanium / Stellite / SS',
-          hubSpec: '1.375x24 HUB',
-          barrelMin: '8" .300 BLK / 10" 5.56 / 16" .308',
-          itemPrice: 679.00,
-          shipping: 0,
-          transferEst: 0,
-          freeShipping: true,
-          inStock: true,
-          mapProtected: true,
-          belowMap: true,
-          techNote: '7.09" length, 1.56" OD, 14.8 oz; Stellite blast baffle inside Titanium outer tube with Bravo/HUB 1.375x24 compatibility.',
-          url: 'https://www.silencershop.com/'
-        },
-        {
-          id: 'sup-4',
-          vendor: 'Capitol Armory',
-          title: 'CAT / ODB 718 (.30 Cal / .300 BLK, HUB 1.375x24)',
-          caliber: '.30 Cal',
-          material: 'Inconel',
-          hubSpec: '1.375x24 HUB',
-          barrelMin: 'No Barrel Length Restriction',
-          itemPrice: 1190.00,
-          shipping: 0,
-          transferEst: 0,
-          freeShipping: true,
-          inStock: true,
-          mapProtected: true,
-          belowMap: false,
-          techNote: '6.85" length, 1.60" OD, 16.2 oz; DMLS Inconel 718 low-backpressure Surge Bypass geometry with 1.375x24 HUB rear mount.',
-          url: 'https://www.capitolarmory.com/'
-        },
-        {
-          id: 'sup-5',
-          vendor: 'Silencer Shop',
-          title: 'Rugged Oculus22 (.22 LR Modular, 1/2x28 Direct Thread)',
-          caliber: '.22 LR',
-          material: 'Stainless Steel',
-          hubSpec: '1/2x28 Direct Thread',
-          barrelMin: 'No Barrel Length Restriction',
-          itemPrice: 410.00,
-          shipping: 0,
-          transferEst: 0,
-          freeShipping: true,
-          inStock: true,
-          mapProtected: true,
-          belowMap: false,
-          techNote: 'Modular 5.25" standard / 3.25" short configuration; 100% 17-4 stainless steel shielded baffles rated up to 5.7x28mm.',
-          url: 'https://www.silencershop.com/'
+          techNote: 'Industry-standard 1.375x24 HUB rear threads; rated up to .300 Win Mag.',
+          url: 'https://silencerco.com'
         }
       ]
     };
+
+    const CATALOG = {
+      ammo: [...FALLBACK_CATALOG.ammo],
+      mounts: [...FALLBACK_CATALOG.mounts],
+      suppressors: [...FALLBACK_CATALOG.suppressors]
+    };
+
+    function mapD1RowToUi(row, tabKey) {
+      const priceUsd = Number(row.price_cents || 0) / 100;
+      const shippingUsd = Number(row.shipping_cents || 0) / 100;
+      const transferUsd = Number(row.transfer_fee_cents || 0) / 100;
+      const isMap = Number(row.map_enforced || 0) === 1;
+
+      return {
+        id: row.id,
+        vertical: row.vertical || (tabKey === 'mounts' ? 'hub_mount' : tabKey === 'suppressors' ? 'suppressor' : 'ammo'),
+        vendor: row.merchant || 'Retailer',
+        title: row.title || '',
+        caliber: row.caliber || 'N/A',
+        grain: row.grain_weight ? `${row.grain_weight}gr` : '',
+        fps: row.velocity_fps
+          ? `${row.velocity_fps.toLocaleString()} fps${Number(row.is_subsonic) === 1 ? ' (Subsonic)' : ''}`
+          : Number(row.is_subsonic) === 1
+          ? 'Subsonic'
+          : '',
+        rounds: Number(row.round_count) || 1,
+        ecosystem: row.mount_pattern || 'HUB 1.375x24',
+        thread: row.thread_pitch || '1.375x24 HUB',
+        material: row.material || 'Standard',
+        hubSpec: row.mount_pattern || (Number(row.hub_compatible) === 1 ? '1.375x24 HUB' : 'Direct Thread'),
+        barrelMin: row.min_barrel_length || 'See Manufacturer Specs',
+        itemPrice: priceUsd,
+        unitPrice: priceUsd,
+        shipping: shippingUsd,
+        transferEst: transferUsd,
+        freeShipping: Number(row.free_shipping || 0) === 1,
+        inStock: Number(row.in_stock ?? 1) === 1,
+        mapProtected: isMap,
+        belowMap: false,
+        techNote: row.technical_notes || 'Verify manufacturer specifications and fitment prior to purchase.',
+        url: row.affiliate_url || row.product_url || '#'
+      };
+    }
+
+    async function loadListingsFromApi(tabKey) {
+      const verticalMap = {
+        ammo: 'ammo',
+        mounts: 'hub_mount',
+        suppressors: 'suppressor'
+      };
+      const vertical = verticalMap[tabKey] || 'ammo';
+
+      try {
+        const res = await fetch(`${window.HUSHSCOUT_CONFIG.listingsEndpoint}?vertical=${encodeURIComponent(vertical)}`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        if (Array.isArray(data.listings) && data.listings.length > 0) {
+          CATALOG[tabKey] = data.listings.map((r) => mapD1RowToUi(r, tabKey));
+        }
+      } catch (err) {
+        // Keep current CATALOG[tabKey] rows if API call fails
+      }
+    }
 
     // 6 Original Technical Reference & Buyer Guides
     const GUIDES = [
@@ -794,7 +682,7 @@
       return { value: landed, label: `$${landed.toFixed(2)}` };
     }
 
-    function switchTab(tab) {
+    async function switchTab(tab) {
       activeTab = tab;
       document.querySelectorAll('.tab-btn').forEach((btn) => {
         const isSelected = btn.id === `tab-${tab}`;
@@ -804,6 +692,7 @@
           : 'tab-btn p-4 rounded-xl border border-line bg-panel hover:border-accent/50 text-left transition';
       });
       document.getElementById('suppressor-compliance-banner').classList.toggle('hidden', tab !== 'suppressors');
+      await loadListingsFromApi(tab);
       populateSecondaryFilter();
       renderListings();
     }
@@ -815,20 +704,20 @@
 
       if (activeTab === 'ammo') {
         label.textContent = 'Caliber Group';
-        const calibers = [...new Set(items.map((i) => i.caliber))];
+        const calibers = [...new Set(items.map((i) => i.caliber).filter(Boolean))];
         select.innerHTML =
           `<option value="ALL">All Subsonic Calibers (${items.length})</option>` +
           calibers.map((c) => `<option value="${c}">${c}</option>`).join('');
       } else if (activeTab === 'mounts') {
         label.textContent = 'Mount Ecosystem';
-        const ecosystems = [...new Set(items.map((i) => i.ecosystem))];
+        const ecosystems = [...new Set(items.map((i) => i.ecosystem).filter(Boolean))];
         select.innerHTML =
           `<option value="ALL">All Mount Ecosystems (${items.length})</option>` +
           ecosystems.map((e) => `<option value="${e}">${e}</option>`).join('');
       } else {
         label.textContent = 'Caliber / Material';
-        const calibers = [...new Set(items.map((i) => i.caliber))];
-        const materials = [...new Set(items.map((i) => i.material))];
+        const calibers = [...new Set(items.map((i) => i.caliber).filter(Boolean))];
+        const materials = [...new Set(items.map((i) => i.material).filter(Boolean))];
         select.innerHTML =
           `<option value="ALL">All Suppressors (${items.length})</option>` +
           `<optgroup label="Caliber Rating">` +
@@ -860,7 +749,7 @@
         ? `Est. Post-Tax Landed Cost (incl. ${taxRate.toFixed(1)}% user tax est. + Shipping + Est. Transfer)`
         : 'Pre-Tax Landed Cost = Item + Shipping + Est. Transfer (excl. buyer sales/excise tax)';
 
-      let rows = [...CATALOG[activeTab]].filter((item) => {
+      let rows = [...(CATALOG[activeTab] || [])].filter((item) => {
         if (freeShipOnly && !item.freeShipping) return false;
 
         if (sec !== 'ALL') {
@@ -895,7 +784,6 @@
         return true;
       });
 
-      // Conservative MAP sorting: place belowMap items below priced listings so masked prices never distort numeric sort order
       rows.sort((a, b) => {
         if (sortBy === 'vendor_asc') return a.vendor.localeCompare(b.vendor);
         if (a.belowMap && !b.belowMap) return 1;
@@ -927,10 +815,10 @@
 
           const specBadges =
             activeTab === 'ammo'
-              ? [item.caliber, item.grain, item.fps, `${item.rounds} rds`]
+              ? [item.caliber, item.grain, item.fps, `${item.rounds} rds`].filter(Boolean)
               : activeTab === 'mounts'
-              ? [item.ecosystem, item.thread]
-              : [item.caliber, item.material, item.hubSpec, `Min Barrel: ${item.barrelMin}`];
+              ? [item.ecosystem, item.thread].filter(Boolean)
+              : [item.caliber, item.material, item.hubSpec, `Min Barrel: ${item.barrelMin}`].filter(Boolean);
 
           const subBreakdown = item.belowMap
             ? 'Price masked per manufacturer MAP policy'
@@ -1089,7 +977,7 @@
       });
     }
 
-    // LocalStorage Alert Persistence + Backend Hook
+    // LocalStorage Alert Persistence + D1 Backend Hook
     function loadSavedAlerts() {
       try {
         return JSON.parse(localStorage.getItem(window.HUSHSCOUT_CONFIG.storageKey) || '[]');
@@ -1144,6 +1032,12 @@
       const triggerCode = triggerSelect.value;
       const triggerLabel = triggerSelect.selectedOptions[0].text;
 
+      const targetPriceCents = Math.round(targetPrice * 100);
+      const targetCprCents =
+        pendingAlertItem.vertical === 'ammo' && pendingAlertItem.rounds > 0
+          ? Number((targetPriceCents / pendingAlertItem.rounds).toFixed(2))
+          : null;
+
       const record = {
         id: `${pendingAlertItem.id}-${email}-${triggerCode}`,
         itemId: pendingAlertItem.id,
@@ -1160,20 +1054,31 @@
       existing.unshift(record);
       saveAlertsList(existing);
 
+      let syncedToD1 = false;
       if (window.HUSHSCOUT_CONFIG.alertEndpoint) {
         try {
-          await fetch(window.HUSHSCOUT_CONFIG.alertEndpoint, {
+          const res = await fetch(window.HUSHSCOUT_CONFIG.alertEndpoint, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(record)
+            body: JSON.stringify({
+              email,
+              vertical: pendingAlertItem.vertical || 'ammo',
+              listing_id: typeof pendingAlertItem.id === 'number' ? pendingAlertItem.id : null,
+              caliber: pendingAlertItem.caliber || null,
+              mount_pattern: pendingAlertItem.vertical === 'hub_mount' ? pendingAlertItem.ecosystem : null,
+              target_price_cents: triggerCode === 'restock_only' ? null : targetPriceCents,
+              target_cpr_cents: triggerCode === 'restock_only' ? null : targetCprCents,
+              alert_on_restock: triggerCode === 'price_only' ? false : true
+            })
           });
+          syncedToD1 = res.ok;
         } catch (err) {
-          // Local copy preserved even if offline
+          syncedToD1 = false;
         }
       }
 
       document.getElementById('alert-feedback-summary').textContent =
-        `Alert active for ${email}: "${record.itemTitle}" (${triggerLabel} at $${record.targetPrice.toFixed(2)} pre-tax).`;
+        `Alert active for ${email}: "${record.itemTitle}" (${triggerLabel} at $${record.targetPrice.toFixed(2)} pre-tax)${syncedToD1 ? ' — saved to D1.' : '.'}`;
       document.getElementById('alert-feedback').classList.remove('hidden');
     }
 
