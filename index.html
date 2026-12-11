@@ -63,7 +63,7 @@
   </script>
 </head>
 <body class="bg-obsidian text-ink min-h-screen flex flex-col font-sans antialiased">
-  <!-- Top Navigation (Static on mobile to preserve screen height & avoid bleed-through; sticky on desktop) -->
+  <!-- Top Navigation (Option 1: Ultra-clean single-line mobile brand bar + 3-pill nav; sticky desktop header) -->
   <header class="border-b border-line bg-panel md:bg-panel/95 md:backdrop-blur md:sticky md:top-0 z-30 shadow-xs">
     <div class="max-w-7xl mx-auto px-4 py-3 md:py-3.5 flex flex-col md:flex-row md:items-center justify-between gap-2.5 md:gap-4">
       <div class="flex items-center justify-between gap-2.5">
@@ -72,12 +72,11 @@
             HS
           </span>
           <div class="min-w-0">
-            <div class="font-bold tracking-tight text-base md:text-lg text-ink leading-tight">
+            <div class="font-bold tracking-tight text-lg text-ink leading-tight">
               HushScout<span class="text-accent">.com</span>
             </div>
-            <p class="text-[11px] md:text-xs text-inkMuted leading-tight">
-              <span class="md:hidden">Pre-Tax Landed &bull; Suppressor &amp; Subsonic Specs</span>
-              <span class="hidden md:inline">Pre-Tax Landed Cost &bull; Suppressor &amp; Subsonic Compatibility</span>
+            <p class="hidden md:block text-xs text-inkMuted leading-tight">
+              Pre-Tax Landed Cost &bull; Suppressor &amp; Subsonic Compatibility
             </p>
           </div>
         </a>
@@ -90,18 +89,21 @@
         </button>
       </div>
 
-      <nav class="flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm overflow-x-auto pb-0.5 md:pb-0 md:flex-wrap" aria-label="Primary Navigation">
+      <nav class="grid grid-cols-3 md:flex md:flex-wrap items-center gap-1.5 md:gap-2 text-xs md:text-sm" aria-label="Primary Navigation">
         <a href="#ammo" id="nav-portal" onclick="navigateHash('#ammo', event)"
-          class="nav-link shrink-0 px-3 py-1.5 md:px-3.5 md:py-2 rounded-lg bg-accent/15 text-accent border border-accent/35 font-medium transition">
-          Search Portal
+          class="nav-link text-center px-2.5 py-1.5 md:px-3.5 md:py-2 rounded-lg bg-accent/15 text-accent border border-accent/35 font-medium transition">
+          <span class="md:hidden">Search</span>
+          <span class="hidden md:inline">Search Portal</span>
         </a>
         <a href="#guides" id="nav-guides" onclick="navigateHash('#guides', event)"
-          class="nav-link shrink-0 px-3 py-1.5 md:px-3.5 md:py-2 rounded-lg text-inkSub border border-transparent hover:bg-panelAlt transition">
-          Buyer Guides
+          class="nav-link text-center px-2.5 py-1.5 md:px-3.5 md:py-2 rounded-lg text-inkSub border border-transparent hover:bg-panelAlt transition">
+          <span class="md:hidden">Guides</span>
+          <span class="hidden md:inline">Compatibility &amp; Buyer Guides</span>
         </a>
         <a href="#legal-affiliate" id="nav-legal" onclick="navigateHash('#legal-affiliate', event)"
-          class="nav-link shrink-0 px-3 py-1.5 md:px-3.5 md:py-2 rounded-lg text-inkSub border border-transparent hover:bg-panelAlt transition">
-          Disclosures &amp; Legal
+          class="nav-link text-center px-2.5 py-1.5 md:px-3.5 md:py-2 rounded-lg text-inkSub border border-transparent hover:bg-panelAlt transition">
+          <span class="md:hidden">Legal</span>
+          <span class="hidden md:inline">Disclosures &amp; Legal</span>
         </a>
         <button type="button" onclick="openAlertsDrawer()"
           class="hidden md:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-panelAlt border border-line hover:border-accent text-ink font-medium transition">
@@ -946,8 +948,8 @@
       document.querySelectorAll('.nav-link').forEach((link) => {
         const isActive = link.id === `nav-${view}`;
         link.className = isActive
-          ? 'nav-link shrink-0 px-3 py-1.5 md:px-3.5 md:py-2 rounded-lg bg-accent/15 text-accent border border-accent/35 font-medium transition'
-          : 'nav-link shrink-0 px-3 py-1.5 md:px-3.5 md:py-2 rounded-lg text-inkSub border border-transparent hover:bg-panelAlt transition';
+          ? 'nav-link text-center px-2.5 py-1.5 md:px-3.5 md:py-2 rounded-lg bg-accent/15 text-accent border border-accent/35 font-medium transition'
+          : 'nav-link text-center px-2.5 py-1.5 md:px-3.5 md:py-2 rounded-lg text-inkSub border border-transparent hover:bg-panelAlt transition';
       });
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
