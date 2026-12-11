@@ -350,20 +350,34 @@
     </div>
   </div>
 
-  <!-- CAN-SPAM & Privacy-Safe Footer -->
-  <footer class="border-t border-line bg-panel mt-10 md:mt-14 pb-[max(1.75rem,env(safe-area-inset-bottom))]">
-    <div class="max-w-7xl mx-auto px-4 pt-6 md:pt-7 flex flex-col md:flex-row items-start md:items-center justify-between gap-5 text-xs text-inkMuted">
-      <div class="space-y-1.5 min-w-0">
-        <div class="text-ink font-semibold">HushScout LLC</div>
-        <div class="leading-relaxed">4539 N 22nd St, Ste R, Phoenix, AZ 85016 &bull; Support: <a href="mailto:admin@hushscout.com" class="text-accent hover:underline">admin@hushscout.com</a> &bull; Partnerships: <a href="mailto:deals@hushscout.com" class="text-accent hover:underline">deals@hushscout.com</a></div>
-        <div class="leading-relaxed">HushScout.com is an independent price comparison and technical specification portal. We do not sell firearms, ammo, or NFA items directly.</div>
+<!-- Slim CAN-SPAM & Privacy-Safe Footer -->
+  <footer class="border-t border-line/80 bg-panel/60 mt-10 md:mt-14 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
+    <div class="max-w-7xl mx-auto px-4 pt-5 pb-2 space-y-3 text-[11px] text-inkMuted">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-2.5">
+        <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+          <span class="text-xs font-semibold text-ink">HushScout LLC</span>
+          <span class="opacity-40">&bull;</span>
+          <span>4539 N 22nd St, Ste R, Phoenix, AZ 85016</span>
+          <span class="opacity-40">&bull;</span>
+          <a href="mailto:admin@hushscout.com" class="text-accent hover:underline">Support</a>
+          <span class="opacity-40">&bull;</span>
+          <a href="mailto:deals@hushscout.com" class="text-accent hover:underline">Partnerships</a>
+        </div>
+
+        <nav class="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-inkSub" aria-label="Footer Legal Links">
+          <a href="#legal-affiliate" onclick="navigateHash('#legal-affiliate', event)" class="hover:text-accent transition">Affiliate Disclosure</a>
+          <span class="opacity-30">&bull;</span>
+          <a href="#legal-privacy" onclick="navigateHash('#legal-privacy', event)" class="hover:text-accent transition">Privacy</a>
+          <span class="opacity-30">&bull;</span>
+          <a href="#legal-terms" onclick="navigateHash('#legal-terms', event)" class="hover:text-accent transition">Terms</a>
+          <span class="opacity-30">&bull;</span>
+          <a href="#legal-about" onclick="navigateHash('#legal-about', event)" class="hover:text-accent transition">About &amp; Contact</a>
+        </nav>
       </div>
-      <div class="grid grid-cols-2 sm:flex sm:flex-wrap gap-x-3 sm:gap-x-5 gap-y-2.5 shrink-0 w-full sm:w-auto">
-        <a href="#legal-affiliate" onclick="navigateHash('#legal-affiliate', event)" class="hover:text-ink underline whitespace-nowrap">Affiliate Disclosure</a>
-        <a href="#legal-privacy" onclick="navigateHash('#legal-privacy', event)" class="hover:text-ink underline whitespace-nowrap">Privacy Policy</a>
-        <a href="#legal-terms" onclick="navigateHash('#legal-terms', event)" class="hover:text-ink underline whitespace-nowrap">Terms of Use</a>
-        <a href="#legal-about" onclick="navigateHash('#legal-about', event)" class="hover:text-ink underline whitespace-nowrap">About &amp; Contact</a>
-      </div>
+
+      <p class="text-inkMuted/75 leading-relaxed border-t border-line/50 pt-2.5">
+        Independent price &amp; spec search portal. HushScout LLC is not an FFL/SOT and does not sell or transfer firearms, ammunition, or NFA items.
+      </p>
     </div>
   </footer>
 
