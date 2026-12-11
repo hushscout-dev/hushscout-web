@@ -239,7 +239,17 @@
 
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6">
       <aside class="lg:col-span-4" aria-label="Guide Topics">
-        <div id="guides-nav" class="flex lg:flex-col gap-2 overflow-x-auto lg:overflow-visible pb-1 lg:pb-0 snap-x"></div>
+        <!-- Mobile: Clean dropdown selector instead of cut-off slider -->
+        <div class="lg:hidden bg-panel border border-line rounded-xl p-3">
+          <label for="mobile-guide-select" class="block text-[11px] font-mono uppercase tracking-wider text-accent font-semibold mb-1.5">
+            Select Reference Guide
+          </label>
+          <select id="mobile-guide-select" onchange="showGuide(this.value)"
+            class="w-full rounded-lg bg-obsidian border border-line px-3 py-2.5 text-sm font-medium text-ink focus:outline-none focus:border-accent"></select>
+        </div>
+
+        <!-- Desktop: Vertical guide list -->
+        <div id="guides-nav" class="hidden lg:flex lg:flex-col gap-2"></div>
       </aside>
       <article id="guide-article" class="lg:col-span-8 bg-panel border border-line rounded-xl p-4 sm:p-8 space-y-3.5 sm:space-y-4 text-sm leading-relaxed text-inkSub"></article>
     </div>
@@ -653,25 +663,48 @@
       }
     ];
 
-    // Legal & Disclosure Documents
+    // Legal & Disclosure Documents (Structured blocks matching About & Contact)
     const LEGAL_DOCS = {
       affiliate: `
         <h2 class="text-lg sm:text-xl font-bold text-ink">FTC Affiliate &amp; Partner Disclosure</h2>
-        <p><strong>HushScout.com</strong> is operated by <strong>HushScout LLC</strong> (4539 N 22nd St, Ste R, Phoenix, AZ 85016). When you click outbound retailer links or complete qualifying purchases through partner links on this portal, HushScout LLC may receive an affiliate commission or referral fee at zero additional cost to you.</p>
-        <p>Search results on HushScout.com are ordered strictly by objective pricing and technical specification filters rather than pay-to-rank manipulation or third-party sentiment scores. Where a manufacturer enforces Minimum Advertised Price (MAP) policies, pricing is masked or labeled accordingly.</p>
+        <div class="bg-obsidian border border-line rounded-lg p-3.5 sm:p-4 space-y-2">
+          <div class="text-[11px] font-mono uppercase tracking-wider text-accent font-semibold">Partner Commissions</div>
+          <p class="text-xs sm:text-sm text-inkSub"><strong>HushScout.com</strong> is operated by <strong>HushScout LLC</strong> (4539 N 22nd St, Ste R, Phoenix, AZ 85016). Clicking outbound links or buying through partner links may earn HushScout LLC a commission at no extra cost to you.</p>
+        </div>
+        <div class="bg-obsidian border border-line rounded-lg p-3.5 sm:p-4 space-y-2">
+          <div class="text-[11px] font-mono uppercase tracking-wider text-accent font-semibold">Objective Ordering &amp; MAP Rules</div>
+          <p class="text-xs sm:text-sm text-inkSub">Listings are ordered by price and technical specs—never pay-to-rank placement or third-party ratings. Where Minimum Advertised Price (MAP) rules apply, pricing is labeled or masked accordingly.</p>
+        </div>
       `,
       privacy: `
         <h2 class="text-lg sm:text-xl font-bold text-ink">Privacy Policy</h2>
-        <p><strong>Effective Date:</strong> December 2026 &bull; <strong>Operator:</strong> HushScout LLC, 4539 N 22nd St, Ste R, Phoenix, AZ 85016.</p>
-        <p>HushScout.com is designed around strict data minimization. You can search, filter, and compare all listings without creating an account or submitting personal details.</p>
-        <p>If you voluntarily submit an email address to subscribe to a price-drop or restock alert, we store and use that email address solely to deliver requested notifications and service updates. Every automated email includes a one-click unsubscribe link and our business mailing address (4539 N 22nd St, Ste R, Phoenix, AZ 85016). We do not sell or rent user email addresses.</p>
-        <p>For privacy inquiries or data deletion requests, contact <a href="mailto:admin@hushscout.com" class="text-accent underline">admin@hushscout.com</a>.</p>
+        <div class="bg-obsidian border border-line rounded-lg p-3.5 sm:p-4 space-y-1">
+          <div class="text-[11px] font-mono uppercase tracking-wider text-accent font-semibold">Effective Date &amp; Operator</div>
+          <p class="text-xs sm:text-sm text-ink">December 2026 &bull; HushScout LLC, 4539 N 22nd St, Ste R, Phoenix, AZ 85016</p>
+        </div>
+        <div class="bg-obsidian border border-line rounded-lg p-3.5 sm:p-4 space-y-2">
+          <div class="text-[11px] font-mono uppercase tracking-wider text-accent font-semibold">Data Minimization &amp; Alerts</div>
+          <p class="text-xs sm:text-sm text-inkSub">You can browse, search, and filter without an account. Email addresses submitted for price or restock alerts are used only to send requested notifications, include a one-click unsubscribe and mailing address, and are never sold or rented.</p>
+        </div>
+        <div class="bg-obsidian border border-line rounded-lg p-3.5 sm:p-4 space-y-1">
+          <div class="text-[11px] font-mono uppercase tracking-wider text-accent font-semibold">Privacy Requests</div>
+          <p class="text-xs sm:text-sm text-inkSub">Contact <a href="mailto:admin@hushscout.com" class="text-accent underline">admin@hushscout.com</a> for privacy questions or data deletion.</p>
+        </div>
       `,
       terms: `
         <h2 class="text-lg sm:text-xl font-bold text-ink">Terms of Use</h2>
-        <p><strong>1. Informational Portal Only:</strong> HushScout.com provides informational price comparison, search, and technical compatibility reference tools. HushScout LLC is not a licensed firearms dealer (FFL) or Special Occupational Taxpayer (SOT) and does not sell, transfer, or ship firearms, ammunition, or NFA-regulated items directly.</p>
-        <p><strong>2. Age &amp; Legal Eligibility (18+ / 21+ &amp; NFA):</strong> Users must comply with all applicable federal, state, and local laws. Under federal law, purchasers must be at least <strong>21 years of age</strong> to acquire suppressors (NFA items) or handgun ammunition from a licensed dealer, and at least <strong>18 years of age</strong> to purchase rifle or rimfire ammunition. State and local restrictions apply to suppressors and ammunition shipments and are verified by the selling retailer at checkout.</p>
-        <p><strong>3. Pricing &amp; Compatibility Verification:</strong> Default figures represent Pre-Tax Landed Cost (item price plus standard shipping and estimated dealer transfer where applicable) and exclude buyer-specific sales or excise taxes unless estimated by the user. Always verify hardware thread pitches, blast-chamber clearances, and barrel length ratings with the manufacturer before purchase or use.</p>
+        <div class="bg-obsidian border border-line rounded-lg p-3.5 sm:p-4 space-y-1.5">
+          <div class="text-[11px] font-mono uppercase tracking-wider text-accent font-semibold">01 &bull; Informational Portal Only</div>
+          <p class="text-xs sm:text-sm text-inkSub">HushScout.com provides price comparison and technical compatibility data. HushScout LLC is not an FFL or SOT and does not sell, transfer, or ship firearms, ammunition, or NFA items.</p>
+        </div>
+        <div class="bg-obsidian border border-line rounded-lg p-3.5 sm:p-4 space-y-1.5">
+          <div class="text-[11px] font-mono uppercase tracking-wider text-accent font-semibold">02 &bull; Age &amp; Legal Eligibility (18+ / 21+ &amp; NFA)</div>
+          <p class="text-xs sm:text-sm text-inkSub">Users must follow federal, state, and local laws. Purchasers must be <strong>21+</strong> for suppressors (NFA items) or handgun ammo from a licensed dealer, and <strong>18+</strong> for rifle or rimfire ammo. Retailers verify state and local eligibility at checkout.</p>
+        </div>
+        <div class="bg-obsidian border border-line rounded-lg p-3.5 sm:p-4 space-y-1.5">
+          <div class="text-[11px] font-mono uppercase tracking-wider text-accent font-semibold">03 &bull; Pricing &amp; Compatibility Verification</div>
+          <p class="text-xs sm:text-sm text-inkSub">Default prices show Pre-Tax Landed Cost (item + shipping + estimated dealer transfer) excluding buyer sales or excise taxes unless estimated above. Always confirm thread pitches, blast-chamber depth, and barrel ratings with the manufacturer.</p>
+        </div>
       `,
       about: `
         <h2 class="text-lg sm:text-xl font-bold text-ink">About &amp; Contact</h2>
@@ -988,14 +1021,21 @@
 
     // Guides Navigation & Renderer
     function renderGuidesNav() {
+      const mobileSelect = document.getElementById('mobile-guide-select');
+      if (mobileSelect) {
+        mobileSelect.innerHTML = GUIDES.map(
+          (g) => `<option value="${g.id}">${g.badge} — ${g.title}</option>`
+        ).join('');
+      }
+
       const nav = document.getElementById('guides-nav');
       nav.innerHTML = GUIDES.map(
         (g) => `
           <button type="button" data-guide-id="${g.id}" onclick="showGuide('${g.id}')"
-            class="guide-btn shrink-0 lg:shrink w-64 sm:w-72 lg:w-full snap-start text-left p-3 sm:p-3.5 rounded-xl border border-line bg-panel hover:border-accent/50 transition">
-            <div class="text-[10px] sm:text-[11px] font-mono uppercase tracking-wider text-accent">${g.badge}</div>
-            <div class="text-xs sm:text-sm font-semibold text-ink mt-0.5 line-clamp-2">${g.title}</div>
-            <div class="hidden sm:block text-xs text-inkMuted mt-1 line-clamp-2">${g.summary}</div>
+            class="guide-btn w-full text-left p-3.5 rounded-xl border border-line bg-panel hover:border-accent/50 transition">
+            <div class="text-[11px] font-mono uppercase tracking-wider text-accent">${g.badge}</div>
+            <div class="text-sm font-semibold text-ink mt-0.5 line-clamp-2">${g.title}</div>
+            <div class="text-xs text-inkMuted mt-1 line-clamp-2">${g.summary}</div>
           </button>
         `
       ).join('');
@@ -1004,11 +1044,17 @@
     function showGuide(id) {
       const guide = GUIDES.find((g) => g.id === id) || GUIDES[0];
       document.getElementById('guide-article').innerHTML = guide.body;
+
+      const mobileSelect = document.getElementById('mobile-guide-select');
+      if (mobileSelect && mobileSelect.value !== guide.id) {
+        mobileSelect.value = guide.id;
+      }
+
       document.querySelectorAll('.guide-btn').forEach((btn) => {
         const isSelected = btn.getAttribute('data-guide-id') === guide.id;
         btn.className = isSelected
-          ? 'guide-btn shrink-0 lg:shrink w-64 sm:w-72 lg:w-full snap-start text-left p-3 sm:p-3.5 rounded-xl border border-accent bg-panelAlt transition'
-          : 'guide-btn shrink-0 lg:shrink w-64 sm:w-72 lg:w-full snap-start text-left p-3 sm:p-3.5 rounded-xl border border-line bg-panel hover:border-accent/50 transition';
+          ? 'guide-btn w-full text-left p-3.5 rounded-xl border border-accent bg-panelAlt transition'
+          : 'guide-btn w-full text-left p-3.5 rounded-xl border border-line bg-panel hover:border-accent/50 transition';
       });
     }
 
