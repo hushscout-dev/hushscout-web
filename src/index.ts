@@ -1,3 +1,4 @@
+import { dispatchPriceAlerts } from './alerts';
 import { ingestFeedItems, parseCsvFeed, RawFeedItem, runScheduledIngestion } from './ingest';
 
 export interface Env {
@@ -5,11 +6,14 @@ export interface Env {
   DB: D1Database;
   FEED_URLS_JSON?: string;
   INGEST_SECRET?: string;
+  RESEND_API_KEY?: string;
+  SITE_URL?: string;
 }
 
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
+    const baseUrl = (env.SITE_URL || url.origin).replace(/\/+$/, '');
 
     // GET /api/listings?vertical=ammo|hub_mount|suppressor
     if (url.pathname === '/api/listings' && request.method === 'GET') {
@@ -64,6 +68,34 @@ export default {
       return Response.json({ ok: true });
     }
 
+    // GET /api/unsubscribe?id=123&email=user@example.com
+    if (url.pathname === '/api/unsubscribe' && request.method === 'GET') {
+      const idParam = url.searchParams.get('id');
+      const emailParam = (url.searchParams.get('email') || '').trim().toLowerCase();
+      const alertId = idParam ? Number(idParam) : NaN;
+
+      if (!Number.isInteger(alertId) || alertId <= 0 || !emailParam) {
+        return new Response('Invalid unsubscribe link.', {
+          status: 400,
+          headers: { 'Content-Type': 'text/plain; charset=utf-8' }
+        });
+      }
+
+      await env.DB.prepare(
+        `UPDATE price_alerts SET is_active = 0 WHERE id = ? AND lower(email) = ?`
+      )
+        .bind(alertId, emailParam)
+        .run();
+
+      return new Response(
+        `You have been unsubscribed from HushScout.com alert #${alertId} (${emailParam}).\nHushScout LLC • 4539 N 22nd St, Ste R, Phoenix, AZ 85016`,
+        {
+          status: 200,
+          headers: { 'Content-Type': 'text/plain; charset=utf-8' }
+        }
+      );
+    }
+
     // POST /api/admin/ingest — protected manual feed test route (JSON array or CSV)
     if (url.pathname === '/api/admin/ingest' && request.method === 'POST') {
       const authHeader = request.headers.get('Authorization') || '';
@@ -84,14 +116,22 @@ export default {
         else if (Array.isArray(body.items)) items = body.items;
       }
 
-      const result = await ingestFeedItems(env.DB, items);
-      return Response.json(result);
+      const ingestResult = await ingestFeedItems(env.DB, items);
+      const alertResult = await dispatchPriceAlerts(env.DB, env.RESEND_API_KEY, baseUrl, ingestResult.events);
+
+      return Response.json({ ...ingestResult, alerts: alertResult });
     }
 
     return env.ASSETS.fetch(request);
   },
 
   async scheduled(_controller: ScheduledController, env: Env, ctx: ExecutionContext): Promise<void> {
-    ctx.waitUntil(runScheduledIngestion(env));
+    ctx.waitUntil(
+      (async () => {
+        const baseUrl = (env.SITE_URL || 'https://hushscout.com').replace(/\/+$/, '');
+        const ingestResult = await runScheduledIngestion(env);
+        await dispatchPriceAlerts(env.DB, env.RESEND_API_KEY, baseUrl, ingestResult.events);
+      })()
+    );
   }
 };
