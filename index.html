@@ -792,10 +792,7 @@
       const landed = getEffectiveLanded(item, tab);
       if (tab === 'ammo') {
         const perRoundDollars = landed / item.rounds;
-        if (perRoundDollars >= 1.0) {
-          return { value: perRoundDollars, label: `$${perRoundDollars.toFixed(2)} / rd` };
-        }
-        return { value: perRoundDollars, label: `${(perRoundDollars * 100).toFixed(1)}&cent; / rd` };
+        return { value: perRoundDollars, label: `$${perRoundDollars.toFixed(2)} / rd` };
       }
       return { value: landed, label: `$${landed.toFixed(2)}` };
     }
