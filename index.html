@@ -194,7 +194,7 @@
         </div>
       </div>
 
-      <div class="flex flex-wrap items-center justify-between gap-2.5 pt-2 border-t border-line/70 text-xs">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-2.5 pt-2.5 border-t border-line/70 text-xs">
         <div class="flex flex-wrap items-center gap-4">
           <label class="inline-flex items-center gap-2 cursor-pointer select-none text-ink">
             <input id="filter-free-ship" onchange="renderListings()" type="checkbox" class="rounded border-line bg-obsidian text-accent focus:ring-0" />
@@ -203,9 +203,12 @@
           <span id="results-count" class="font-medium text-inkSub">Showing 0 listings</span>
         </div>
 
-        <div class="flex flex-wrap items-center gap-3 text-inkMuted">
-          <span id="pricing-basis-note">Pre-Tax Landed Cost = Item + Shipping + Est. Transfer (excl. buyer taxes)</span>
-          <button type="button" onclick="resetFilters()" class="text-accent hover:underline font-medium">Reset</button>
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between md:justify-end gap-2 sm:gap-3 text-inkMuted">
+          <div id="pricing-basis-note" class="leading-snug">
+            <span class="block sm:inline font-medium text-inkSub">Pre-Tax Landed Cost =</span>
+            <span class="block sm:inline">Item + Shipping + Est. Transfer (excl. buyer taxes)</span>
+          </div>
+          <button type="button" onclick="resetFilters()" class="self-start sm:self-auto text-accent hover:underline font-medium shrink-0">Reset</button>
         </div>
       </div>
     </section>
@@ -213,13 +216,19 @@
     <!-- Listings Container -->
     <section id="listings-grid" class="space-y-3" aria-live="polite"></section>
 
-    <!-- FTC Affiliate Disclosure Notice (Just above footer) -->
-    <div class="bg-panelAlt/60 border border-line/80 rounded-xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-inkSub">
-      <p class="leading-snug">
-        <span class="font-semibold text-accent">Affiliate Notice:</span>
-        Outbound links may earn HushScout LLC a commission at no extra cost to you. Results are sorted by price and specs.
-      </p>
-      <a href="#legal-affiliate" onclick="navigateHash('#legal-affiliate', event)" class="text-accent hover:underline shrink-0 font-medium">Full Disclosure</a>
+    <!-- FTC Affiliate Disclosure Notice (Structured 3-part card on mobile, compact row on desktop) -->
+    <div class="bg-panelAlt/60 border border-line/80 rounded-xl p-3.5 sm:px-4 sm:py-3 flex flex-col md:flex-row md:items-center justify-between gap-2 text-xs">
+      <div class="space-y-1 md:space-y-0 md:flex md:items-center md:gap-2">
+        <div class="text-[11px] font-mono uppercase tracking-wider text-accent font-semibold shrink-0">
+          Affiliate Notice
+        </div>
+        <p class="text-inkSub leading-relaxed">
+          Outbound links may earn HushScout LLC a commission at no extra cost to you. Results are sorted by price and specs.
+        </p>
+      </div>
+      <a href="#legal-affiliate" onclick="navigateHash('#legal-affiliate', event)" class="self-start md:self-auto text-accent hover:underline shrink-0 font-medium">
+        Full Disclosure &rarr;
+      </a>
     </div>
   </main>
 
@@ -239,7 +248,7 @@
 
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6">
       <aside class="lg:col-span-4" aria-label="Guide Topics">
-        <!-- Mobile: Clean dropdown selector instead of cut-off slider -->
+        <!-- Mobile: Clean dropdown selector -->
         <div class="lg:hidden bg-panel border border-line rounded-xl p-3">
           <label for="mobile-guide-select" class="block text-[11px] font-mono uppercase tracking-wider text-accent font-semibold mb-1.5">
             Select Reference Guide
@@ -663,7 +672,7 @@
       }
     ];
 
-    // Legal & Disclosure Documents (Clean left-aligned blocks with balanced line breaks)
+    // Legal & Disclosure Documents (Clean left-aligned blocks with intentional line breaks)
     const LEGAL_DOCS = {
       affiliate: `
         <h2 class="text-lg sm:text-xl font-bold text-ink">FTC Affiliate &amp; Partner Disclosure</h2>
@@ -680,7 +689,8 @@
         <h2 class="text-lg sm:text-xl font-bold text-ink">Privacy Policy</h2>
         <div class="bg-obsidian border border-line rounded-lg p-3.5 sm:p-4 space-y-1">
           <div class="text-[11px] font-mono uppercase tracking-wider text-accent font-semibold">Effective Date &amp; Operator</div>
-          <p class="text-xs sm:text-sm text-ink">December 2026 &bull; HushScout LLC &bull; 4539 N 22nd St, Ste R, Phoenix, AZ 85016</p>
+          <div class="text-xs sm:text-sm text-ink font-medium">December 2026</div>
+          <div class="text-xs sm:text-sm text-inkSub">HushScout LLC &bull; 4539 N 22nd St, Ste R, Phoenix, AZ 85016</div>
         </div>
         <div class="bg-obsidian border border-line rounded-lg p-3.5 sm:p-4 space-y-2">
           <div class="text-[11px] font-mono uppercase tracking-wider text-accent font-semibold">Data Minimization &amp; Alerts</div>
@@ -824,9 +834,9 @@
       const taxRate = parseFloat(document.getElementById('filter-tax-rate').value) || 0;
       const hasTax = taxRate > 0;
 
-      document.getElementById('pricing-basis-note').textContent = hasTax
-        ? `Est. Post-Tax Landed Cost (incl. ${taxRate.toFixed(1)}% tax est. + Shipping + Est. Transfer)`
-        : 'Pre-Tax Landed Cost = Item + Shipping + Est. Transfer (excl. buyer taxes)';
+      document.getElementById('pricing-basis-note').innerHTML = hasTax
+        ? `<span class="block sm:inline font-medium text-inkSub">Est. Post-Tax Landed Cost =</span> <span class="block sm:inline">Item + Shipping + Est. Transfer + ${taxRate.toFixed(1)}% tax</span>`
+        : `<span class="block sm:inline font-medium text-inkSub">Pre-Tax Landed Cost =</span> <span class="block sm:inline">Item + Shipping + Est. Transfer (excl. buyer taxes)</span>`;
 
       let rows = [...(CATALOG[activeTab] || [])].filter((item) => {
         if (freeShipOnly && !item.freeShipping) return false;
