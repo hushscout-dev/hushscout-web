@@ -63,36 +63,45 @@
   </script>
 </head>
 <body class="bg-obsidian text-ink min-h-screen flex flex-col font-sans antialiased">
-  <!-- Sticky Top Navigation -->
-  <header class="border-b border-line bg-panel/95 backdrop-blur sticky top-0 z-30 shadow-xs">
-    <div class="max-w-7xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-4">
-      <a href="#ammo" onclick="navigateHash('#ammo', event)" class="flex items-center gap-3 text-left group focus:outline-none">
-        <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-accent/15 border border-accent/40 text-accent font-mono font-semibold text-base group-hover:bg-accent/20 transition">
-          HS
-        </span>
-        <div>
-          <div class="font-bold tracking-tight text-lg text-ink leading-tight">
-            HushScout<span class="text-accent">.com</span>
+  <!-- Top Navigation (Static on mobile to preserve screen height & avoid bleed-through; sticky on desktop) -->
+  <header class="border-b border-line bg-panel md:bg-panel/95 md:backdrop-blur md:sticky md:top-0 z-30 shadow-xs">
+    <div class="max-w-7xl mx-auto px-4 py-3 md:py-3.5 flex flex-col md:flex-row md:items-center justify-between gap-2.5 md:gap-4">
+      <div class="flex items-center justify-between gap-3">
+        <a href="#ammo" onclick="navigateHash('#ammo', event)" class="flex items-center gap-2.5 md:gap-3 text-left group focus:outline-none min-w-0">
+          <span class="inline-flex h-9 w-9 md:h-10 md:w-10 shrink-0 items-center justify-center rounded-xl bg-accent/15 border border-accent/40 text-accent font-mono font-semibold text-sm md:text-base group-hover:bg-accent/20 transition">
+            HS
+          </span>
+          <div class="min-w-0">
+            <div class="font-bold tracking-tight text-base md:text-lg text-ink leading-tight">
+              HushScout<span class="text-accent">.com</span>
+            </div>
+            <p class="text-[11px] md:text-xs text-inkMuted truncate">Pre-Tax Landed Cost &bull; Suppressor &amp; Subsonic Compatibility</p>
           </div>
-          <p class="text-xs text-inkMuted">Pre-Tax Landed Cost &bull; Suppressor &amp; Subsonic Compatibility</p>
-        </div>
-      </a>
+        </a>
 
-      <nav class="flex flex-wrap items-center gap-2 text-xs sm:text-sm" aria-label="Primary Navigation">
+        <!-- Compact Mobile Alerts Button -->
+        <button type="button" onclick="openAlertsDrawer()"
+          class="md:hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-panelAlt border border-line hover:border-accent text-ink text-xs font-medium shrink-0 transition">
+          <span>Alerts</span>
+          <span id="active-alerts-badge-mobile" class="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full bg-accent/20 text-accent font-mono text-[11px] font-semibold">0</span>
+        </button>
+      </div>
+
+      <nav class="flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm overflow-x-auto pb-0.5 md:pb-0 md:flex-wrap" aria-label="Primary Navigation">
         <a href="#ammo" id="nav-portal" onclick="navigateHash('#ammo', event)"
-          class="nav-link px-3.5 py-2 rounded-lg bg-accent/15 text-accent border border-accent/35 font-medium transition">
+          class="nav-link shrink-0 px-3 py-1.5 md:px-3.5 md:py-2 rounded-lg bg-accent/15 text-accent border border-accent/35 font-medium transition">
           Search Portal
         </a>
         <a href="#guides" id="nav-guides" onclick="navigateHash('#guides', event)"
-          class="nav-link px-3.5 py-2 rounded-lg text-inkSub border border-transparent hover:bg-panelAlt transition">
-          Compatibility &amp; Buyer Guides
+          class="nav-link shrink-0 px-3 py-1.5 md:px-3.5 md:py-2 rounded-lg text-inkSub border border-transparent hover:bg-panelAlt transition">
+          Buyer Guides
         </a>
         <a href="#legal-affiliate" id="nav-legal" onclick="navigateHash('#legal-affiliate', event)"
-          class="nav-link px-3.5 py-2 rounded-lg text-inkSub border border-transparent hover:bg-panelAlt transition">
+          class="nav-link shrink-0 px-3 py-1.5 md:px-3.5 md:py-2 rounded-lg text-inkSub border border-transparent hover:bg-panelAlt transition">
           Disclosures &amp; Legal
         </a>
         <button type="button" onclick="openAlertsDrawer()"
-          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-panelAlt border border-line hover:border-accent text-ink font-medium transition">
+          class="hidden md:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-panelAlt border border-line hover:border-accent text-ink font-medium transition">
           <span>Active Alerts</span>
           <span id="active-alerts-badge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-accent/20 text-accent font-mono text-xs font-semibold">0</span>
         </button>
@@ -101,36 +110,36 @@
   </header>
 
   <!-- PRIMARY VIEW: 3-Tab Search & Compatibility Aggregator -->
-  <main id="view-portal" class="flex-1 max-w-7xl w-full mx-auto px-4 py-6 space-y-5">
+  <main id="view-portal" class="flex-1 max-w-7xl w-full mx-auto px-4 py-4 md:py-6 space-y-4 md:space-y-5">
     <!-- 3-Tab Switcher -->
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5" role="tablist" aria-label="Product Categories">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-3.5" role="tablist" aria-label="Product Categories">
       <button type="button" id="tab-ammo" onclick="navigateHash('#ammo')" role="tab" aria-selected="true"
-        class="tab-btn p-4 rounded-xl border border-accent bg-panelAlt text-left transition">
-        <div class="flex items-center justify-between">
+        class="tab-btn p-3.5 md:p-4 rounded-xl border border-accent bg-panelAlt text-left transition">
+        <div class="flex items-center justify-between gap-2">
           <span class="text-xs font-mono uppercase tracking-wider font-semibold text-accent">Tab 01</span>
-          <span class="text-xs px-2 py-0.5 rounded-md bg-emeraldSignal/15 text-emeraldSignal font-medium">Landed CPR</span>
+          <span class="text-xs px-2 py-0.5 rounded-md bg-emeraldSignal/15 text-emeraldSignal font-medium whitespace-nowrap">Landed CPR</span>
         </div>
-        <div class="text-base font-semibold text-ink mt-1.5">Subsonic Ammo</div>
+        <div class="text-base font-semibold text-ink mt-1">Subsonic Ammo</div>
         <p class="text-xs text-inkMuted mt-1">&lt;1,050 fps verified velocity, grain weight, propellant/cycling specs &amp; landed CPR</p>
       </button>
 
       <button type="button" id="tab-mounts" onclick="navigateHash('#mounts')" role="tab" aria-selected="false"
-        class="tab-btn p-4 rounded-xl border border-line bg-panel hover:border-accent/50 text-left transition">
-        <div class="flex items-center justify-between">
+        class="tab-btn p-3.5 md:p-4 rounded-xl border border-line bg-panel hover:border-accent/50 text-left transition">
+        <div class="flex items-center justify-between gap-2">
           <span class="text-xs font-mono uppercase tracking-wider font-semibold text-inkMuted">Tab 02</span>
-          <span class="text-xs px-2 py-0.5 rounded-md bg-chip border border-line text-inkSub font-medium">HUB 1.375x24</span>
+          <span class="text-xs px-2 py-0.5 rounded-md bg-chip border border-line text-inkSub font-medium whitespace-nowrap">HUB 1.375x24</span>
         </div>
-        <div class="text-base font-semibold text-ink mt-1.5">HUB Mounts &amp; Muzzle Devices</div>
+        <div class="text-base font-semibold text-ink mt-1">HUB Mounts &amp; Muzzle Devices</div>
         <p class="text-xs text-inkMuted mt-1">Plan B / Rearden, KeyMo, ASR, Xeno, Direct Thread pitches &amp; blast-chamber clearance</p>
       </button>
 
       <button type="button" id="tab-suppressors" onclick="navigateHash('#suppressors')" role="tab" aria-selected="false"
-        class="tab-btn p-4 rounded-xl border border-line bg-panel hover:border-accent/50 text-left transition">
-        <div class="flex items-center justify-between">
+        class="tab-btn p-3.5 md:p-4 rounded-xl border border-line bg-panel hover:border-accent/50 text-left transition">
+        <div class="flex items-center justify-between gap-2">
           <span class="text-xs font-mono uppercase tracking-wider font-semibold text-inkMuted">Tab 03</span>
-          <span class="text-xs px-2 py-0.5 rounded-md bg-chip border border-line text-inkSub font-medium">Landed + Transfer</span>
+          <span class="text-xs px-2 py-0.5 rounded-md bg-chip border border-line text-inkSub font-medium whitespace-nowrap">Landed + Transfer</span>
         </div>
-        <div class="text-base font-semibold text-ink mt-1.5">Suppressors</div>
+        <div class="text-base font-semibold text-ink mt-1">Suppressors</div>
         <p class="text-xs text-inkMuted mt-1">Caliber rating, Ti / Inconel / SS, HUB rear threads, barrel minimums &amp; transfer math</p>
       </button>
     </div>
@@ -145,7 +154,7 @@
     </div>
 
     <!-- Search, Filter, Tax Estimator & Sort Controls -->
-    <section class="bg-panel border border-line rounded-xl p-4 sm:p-5 space-y-4" aria-label="Search and Filters">
+    <section class="bg-panel border border-line rounded-xl p-4 sm:p-5 space-y-3.5 md:space-y-4" aria-label="Search and Filters">
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3.5">
         <div class="lg:col-span-4 min-w-0">
           <label for="filter-search" class="block text-xs font-medium text-inkMuted mb-1.5">Keyword / Caliber / Spec</label>
@@ -180,7 +189,7 @@
         </div>
       </div>
 
-      <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-line/70 text-xs">
+      <div class="flex flex-wrap items-center justify-between gap-2.5 pt-2 border-t border-line/70 text-xs">
         <div class="flex flex-wrap items-center gap-4">
           <label class="inline-flex items-center gap-2 cursor-pointer select-none text-ink">
             <input id="filter-free-ship" onchange="renderListings()" type="checkbox" class="rounded border-line bg-obsidian text-accent focus:ring-0" />
@@ -196,13 +205,13 @@
       </div>
     </section>
 
-    <!-- Above-the-Fold FTC Affiliate Disclosure Bar -->
-    <div class="bg-panelAlt/85 border border-line rounded-xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-inkSub">
-      <div>
-        <span class="font-semibold text-accent">Affiliate Disclosure:</span>
-        HushScout.com is reader-supported. Outbound retailer links may earn HushScout LLC an affiliate commission at no extra cost to you. Results are strictly price- and spec-sorted.
-      </div>
-      <a href="#legal-affiliate" onclick="navigateHash('#legal-affiliate', event)" class="text-ink hover:text-accent underline shrink-0 font-medium">Full Disclosure</a>
+    <!-- Compact Above-the-Fold FTC Affiliate Disclosure Bar -->
+    <div class="bg-panelAlt/85 border border-line rounded-xl px-3.5 py-2 flex flex-wrap items-center justify-between gap-2 text-xs text-inkSub">
+      <p class="leading-snug">
+        <span class="font-semibold text-accent">Affiliate Notice:</span>
+        Outbound links may earn HushScout LLC a commission at no extra cost to you. Results are price- and spec-sorted.
+      </p>
+      <a href="#legal-affiliate" onclick="navigateHash('#legal-affiliate', event)" class="text-accent hover:underline shrink-0 font-medium">Full Disclosure</a>
     </div>
 
     <!-- Listings Container -->
@@ -337,18 +346,18 @@
   </div>
 
   <!-- CAN-SPAM & Privacy-Safe Footer -->
-  <footer class="border-t border-line bg-panel mt-14">
-    <div class="max-w-7xl mx-auto px-4 py-7 flex flex-col md:flex-row items-start md:items-center justify-between gap-5 text-xs text-inkMuted">
-      <div class="space-y-1.5">
+  <footer class="border-t border-line bg-panel mt-10 md:mt-14 pb-[max(1.75rem,env(safe-area-inset-bottom))]">
+    <div class="max-w-7xl mx-auto px-4 pt-6 md:pt-7 flex flex-col md:flex-row items-start md:items-center justify-between gap-5 text-xs text-inkMuted">
+      <div class="space-y-1.5 min-w-0">
         <div class="text-ink font-semibold">HushScout LLC</div>
-        <div>4539 N 22nd St, Ste R, Phoenix, AZ 85016 &bull; Support: <a href="mailto:admin@hushscout.com" class="text-accent hover:underline">admin@hushscout.com</a> &bull; Partnerships: <a href="mailto:deals@hushscout.com" class="text-accent hover:underline">deals@hushscout.com</a></div>
-        <div>HushScout.com is an independent price comparison and technical specification portal. We do not sell firearms, ammo, or NFA items directly.</div>
+        <div class="leading-relaxed">4539 N 22nd St, Ste R, Phoenix, AZ 85016 &bull; Support: <a href="mailto:admin@hushscout.com" class="text-accent hover:underline">admin@hushscout.com</a> &bull; Partnerships: <a href="mailto:deals@hushscout.com" class="text-accent hover:underline">deals@hushscout.com</a></div>
+        <div class="leading-relaxed">HushScout.com is an independent price comparison and technical specification portal. We do not sell firearms, ammo, or NFA items directly.</div>
       </div>
-      <div class="flex flex-wrap gap-4 shrink-0">
-        <a href="#legal-affiliate" onclick="navigateHash('#legal-affiliate', event)" class="hover:text-ink underline">Affiliate Disclosure</a>
-        <a href="#legal-privacy" onclick="navigateHash('#legal-privacy', event)" class="hover:text-ink underline">Privacy Policy</a>
-        <a href="#legal-terms" onclick="navigateHash('#legal-terms', event)" class="hover:text-ink underline">Terms of Use</a>
-        <a href="#legal-about" onclick="navigateHash('#legal-about', event)" class="hover:text-ink underline">About &amp; Contact</a>
+      <div class="grid grid-cols-2 sm:flex sm:flex-wrap gap-x-5 gap-y-2.5 shrink-0 w-full sm:w-auto">
+        <a href="#legal-affiliate" onclick="navigateHash('#legal-affiliate', event)" class="hover:text-ink underline whitespace-nowrap">Affiliate Disclosure</a>
+        <a href="#legal-privacy" onclick="navigateHash('#legal-privacy', event)" class="hover:text-ink underline whitespace-nowrap">Privacy Policy</a>
+        <a href="#legal-terms" onclick="navigateHash('#legal-terms', event)" class="hover:text-ink underline whitespace-nowrap">Terms of Use</a>
+        <a href="#legal-about" onclick="navigateHash('#legal-about', event)" class="hover:text-ink underline whitespace-nowrap">About &amp; Contact</a>
       </div>
     </div>
   </footer>
@@ -688,8 +697,8 @@
         const isSelected = btn.id === `tab-${tab}`;
         btn.setAttribute('aria-selected', String(isSelected));
         btn.className = isSelected
-          ? 'tab-btn p-4 rounded-xl border border-accent bg-panelAlt text-left transition'
-          : 'tab-btn p-4 rounded-xl border border-line bg-panel hover:border-accent/50 text-left transition';
+          ? 'tab-btn p-3.5 md:p-4 rounded-xl border border-accent bg-panelAlt text-left transition'
+          : 'tab-btn p-3.5 md:p-4 rounded-xl border border-line bg-panel hover:border-accent/50 text-left transition';
       });
       document.getElementById('suppressor-compliance-banner').classList.toggle('hidden', tab !== 'suppressors');
       await loadListingsFromApi(tab);
@@ -827,8 +836,8 @@
             : `Item $${basePrice.toFixed(2)} &bull; Total $${landed.toFixed(2)}`;
 
           const priceDisplayHtml = item.belowMap
-            ? `<div class="text-base font-mono font-semibold text-amberWarn">Check Retailer Price</div>`
-            : `<div class="text-xl font-mono font-bold text-emeraldSignal">${unit.label} <span class="text-xs font-sans font-medium text-inkMuted">${costTag}</span></div>`;
+            ? `<div class="text-base font-mono font-semibold text-amberWarn whitespace-nowrap">Check Retailer Price</div>`
+            : `<div class="text-xl font-mono font-bold text-emeraldSignal flex flex-wrap items-baseline lg:justify-end gap-x-1.5 gap-y-0.5"><span>${unit.label}</span><span class="text-xs font-sans font-medium text-inkMuted whitespace-nowrap">${costTag}</span></div>`;
 
           const mapBadgeHtml = item.belowMap
             ? `<span class="text-amberWarn bg-amberWarn/10 border border-amberWarn/30 px-2 py-0.5 rounded-md font-medium">MAP Restricted &mdash; Check Retailer</span>`
@@ -838,7 +847,7 @@
 
           return `
             <article class="bg-panel border border-line hover:border-accent/50 rounded-xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 transition">
-              <div class="space-y-2.5 max-w-3xl">
+              <div class="space-y-2.5 max-w-3xl min-w-0">
                 <div class="flex flex-wrap items-center gap-2 text-xs">
                   <span class="font-semibold text-ink bg-panelAlt border border-line px-2.5 py-0.5 rounded-md">${item.vendor}</span>
                   ${item.inStock ? `<span class="text-emeraldSignal bg-emeraldSignal/10 border border-emeraldSignal/30 px-2 py-0.5 rounded-md font-medium">In Stock</span>` : ''}
@@ -866,18 +875,18 @@
                 </p>
               </div>
 
-              <div class="lg:text-right flex lg:flex-col items-center lg:items-end justify-between gap-3 shrink-0 border-t lg:border-t-0 border-line pt-3 lg:pt-0">
-                <div>
+              <div class="lg:text-right flex flex-wrap sm:flex-nowrap lg:flex-col items-center lg:items-end justify-between gap-3 shrink-0 border-t lg:border-t-0 border-line pt-3 lg:pt-0">
+                <div class="min-w-0">
                   ${priceDisplayHtml}
                   <div class="text-xs text-inkMuted mt-0.5">${subBreakdown}</div>
                 </div>
-                <div class="flex items-center gap-2">
+                <div class="flex items-center gap-2 shrink-0">
                   <button type="button" data-row-index="${idx}" onclick="openAlertByIndex(this)"
-                    class="px-3.5 py-2 rounded-lg bg-panelAlt border border-line hover:border-accent text-xs font-medium text-ink transition">
+                    class="px-3.5 py-2 rounded-lg bg-panelAlt border border-line hover:border-accent text-xs font-medium text-ink whitespace-nowrap transition">
                     Set Alert
                   </button>
                   <a href="${item.url}" target="_blank" rel="noopener noreferrer sponsored"
-                    class="px-4 py-2 rounded-lg bg-accent text-accentFg hover:opacity-95 text-xs font-bold transition">
+                    class="px-4 py-2 rounded-lg bg-accent text-accentFg hover:opacity-95 text-xs font-bold whitespace-nowrap transition">
                     ${item.belowMap ? 'Check Retailer Price &nearr;' : 'Go to Deal &nearr;'}
                   </a>
                 </div>
@@ -934,8 +943,8 @@
       document.querySelectorAll('.nav-link').forEach((link) => {
         const isActive = link.id === `nav-${view}`;
         link.className = isActive
-          ? 'nav-link px-3.5 py-2 rounded-lg bg-accent/15 text-accent border border-accent/35 font-medium transition'
-          : 'nav-link px-3.5 py-2 rounded-lg text-inkSub border border-transparent hover:bg-panelAlt transition';
+          ? 'nav-link shrink-0 px-3 py-1.5 md:px-3.5 md:py-2 rounded-lg bg-accent/15 text-accent border border-accent/35 font-medium transition'
+          : 'nav-link shrink-0 px-3 py-1.5 md:px-3.5 md:py-2 rounded-lg text-inkSub border border-transparent hover:bg-panelAlt transition';
       });
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -996,8 +1005,11 @@
     }
 
     function updateAlertsBadge() {
-      const count = loadSavedAlerts().length;
-      document.getElementById('active-alerts-badge').textContent = String(count);
+      const count = String(loadSavedAlerts().length);
+      const desktopBadge = document.getElementById('active-alerts-badge');
+      const mobileBadge = document.getElementById('active-alerts-badge-mobile');
+      if (desktopBadge) desktopBadge.textContent = count;
+      if (mobileBadge) mobileBadge.textContent = count;
     }
 
     let pendingAlertItem = null;
