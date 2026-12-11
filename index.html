@@ -66,7 +66,7 @@
   <!-- Top Navigation (Static on mobile to preserve screen height & avoid bleed-through; sticky on desktop) -->
   <header class="border-b border-line bg-panel md:bg-panel/95 md:backdrop-blur md:sticky md:top-0 z-30 shadow-xs">
     <div class="max-w-7xl mx-auto px-4 py-3 md:py-3.5 flex flex-col md:flex-row md:items-center justify-between gap-2.5 md:gap-4">
-      <div class="flex items-center justify-between gap-3">
+      <div class="flex items-center justify-between gap-2.5">
         <a href="#ammo" onclick="navigateHash('#ammo', event)" class="flex items-center gap-2.5 md:gap-3 text-left group focus:outline-none min-w-0">
           <span class="inline-flex h-9 w-9 md:h-10 md:w-10 shrink-0 items-center justify-center rounded-xl bg-accent/15 border border-accent/40 text-accent font-mono font-semibold text-sm md:text-base group-hover:bg-accent/20 transition">
             HS
@@ -75,7 +75,10 @@
             <div class="font-bold tracking-tight text-base md:text-lg text-ink leading-tight">
               HushScout<span class="text-accent">.com</span>
             </div>
-            <p class="text-[11px] md:text-xs text-inkMuted truncate">Pre-Tax Landed Cost &bull; Suppressor &amp; Subsonic Compatibility</p>
+            <p class="text-[11px] md:text-xs text-inkMuted leading-tight">
+              <span class="md:hidden">Pre-Tax Landed &bull; Suppressor &amp; Subsonic Specs</span>
+              <span class="hidden md:inline">Pre-Tax Landed Cost &bull; Suppressor &amp; Subsonic Compatibility</span>
+            </p>
           </div>
         </a>
 
@@ -353,7 +356,7 @@
         <div class="leading-relaxed">4539 N 22nd St, Ste R, Phoenix, AZ 85016 &bull; Support: <a href="mailto:admin@hushscout.com" class="text-accent hover:underline">admin@hushscout.com</a> &bull; Partnerships: <a href="mailto:deals@hushscout.com" class="text-accent hover:underline">deals@hushscout.com</a></div>
         <div class="leading-relaxed">HushScout.com is an independent price comparison and technical specification portal. We do not sell firearms, ammo, or NFA items directly.</div>
       </div>
-      <div class="grid grid-cols-2 sm:flex sm:flex-wrap gap-x-5 gap-y-2.5 shrink-0 w-full sm:w-auto">
+      <div class="grid grid-cols-2 sm:flex sm:flex-wrap gap-x-3 sm:gap-x-5 gap-y-2.5 shrink-0 w-full sm:w-auto">
         <a href="#legal-affiliate" onclick="navigateHash('#legal-affiliate', event)" class="hover:text-ink underline whitespace-nowrap">Affiliate Disclosure</a>
         <a href="#legal-privacy" onclick="navigateHash('#legal-privacy', event)" class="hover:text-ink underline whitespace-nowrap">Privacy Policy</a>
         <a href="#legal-terms" onclick="navigateHash('#legal-terms', event)" class="hover:text-ink underline whitespace-nowrap">Terms of Use</a>
