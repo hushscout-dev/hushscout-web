@@ -1,12 +1,17 @@
+import { ingestFeedItems, parseCsvFeed, RawFeedItem, runScheduledIngestion } from './ingest';
+
 export interface Env {
   ASSETS: Fetcher;
   DB: D1Database;
+  FEED_URLS_JSON?: string;
+  INGEST_SECRET?: string;
 }
 
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
 
+    // GET /api/listings?vertical=ammo|hub_mount|suppressor
     if (url.pathname === '/api/listings' && request.method === 'GET') {
       const vertical = url.searchParams.get('vertical');
       const query = vertical
@@ -21,6 +26,7 @@ export default {
       return Response.json({ listings: results });
     }
 
+    // POST /api/alerts — save a price-drop / restock subscription
     if (url.pathname === '/api/alerts' && request.method === 'POST') {
       const body = await request.json<{
         email: string;
@@ -58,10 +64,34 @@ export default {
       return Response.json({ ok: true });
     }
 
+    // POST /api/admin/ingest — protected manual feed test route (JSON array or CSV)
+    if (url.pathname === '/api/admin/ingest' && request.method === 'POST') {
+      const authHeader = request.headers.get('Authorization') || '';
+      const token = authHeader.startsWith('Bearer ') ? authHeader.slice(7).trim() : '';
+      if (!env.INGEST_SECRET || token !== env.INGEST_SECRET) {
+        return Response.json({ error: 'Unauthorized' }, { status: 401 });
+      }
+
+      const contentType = request.headers.get('content-type') || '';
+      let items: RawFeedItem[] = [];
+
+      if (contentType.includes('text/csv')) {
+        const csvText = await request.text();
+        items = parseCsvFeed(csvText);
+      } else {
+        const body = await request.json<{ items?: RawFeedItem[] } | RawFeedItem[]>();
+        if (Array.isArray(body)) items = body;
+        else if (Array.isArray(body.items)) items = body.items;
+      }
+
+      const result = await ingestFeedItems(env.DB, items);
+      return Response.json(result);
+    }
+
     return env.ASSETS.fetch(request);
   },
 
-  async scheduled(_controller: ScheduledController, _env: Env, _ctx: ExecutionContext): Promise<void> {
-    // Scheduled feed ingestion hook
+  async scheduled(_controller: ScheduledController, env: Env, ctx: ExecutionContext): Promise<void> {
+    ctx.waitUntil(runScheduledIngestion(env));
   }
 };
