@@ -235,9 +235,9 @@
   <!-- SECONDARY VIEW: Compatibility & Buyer Guides -->
   <section id="view-guides" class="hidden flex-1 max-w-6xl w-full mx-auto px-4 py-5 sm:py-8 space-y-4 sm:space-y-6">
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-line pb-4 sm:pb-5">
-      <div>
+      <div class="min-w-0">
         <span class="text-[11px] font-mono uppercase tracking-wider text-accent font-semibold">Technical Reference Library</span>
-        <h1 class="text-xl sm:text-2xl font-bold text-ink mt-0.5">Compatibility &amp; Buyer Guides</h1>
+        <h1 class="text-xl sm:text-2xl font-bold text-ink mt-0.5 break-words">Compatibility &amp; Buyer Guides</h1>
         <p class="text-xs sm:text-sm text-inkMuted mt-1">Objective engineering specs, thread standards, and landed pricing methodology.</p>
       </div>
       <a href="#ammo" onclick="navigateHash('#ammo', event)"
@@ -247,28 +247,28 @@
     </div>
 
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6">
-      <aside class="lg:col-span-4" aria-label="Guide Topics">
+      <aside class="lg:col-span-4 min-w-0" aria-label="Guide Topics">
         <!-- Mobile: Clean dropdown selector -->
-        <div class="lg:hidden bg-panel border border-line rounded-xl p-3">
+        <div class="lg:hidden bg-panel border border-line rounded-xl p-3 min-w-0">
           <label for="mobile-guide-select" class="block text-[11px] font-mono uppercase tracking-wider text-accent font-semibold mb-1.5">
-            Select Reference Guide
+            Select Section
           </label>
           <select id="mobile-guide-select" onchange="showGuide(this.value)"
-            class="w-full rounded-lg bg-obsidian border border-line px-3 py-2.5 text-sm font-medium text-ink focus:outline-none focus:border-accent"></select>
+            class="w-full min-w-0 rounded-lg bg-obsidian border border-line px-3 py-2.5 text-sm font-medium text-ink focus:outline-none focus:border-accent"></select>
         </div>
 
         <!-- Desktop: Vertical guide list -->
         <div id="guides-nav" class="hidden lg:flex lg:flex-col gap-2"></div>
       </aside>
-      <article id="guide-article" class="lg:col-span-8 bg-panel border border-line rounded-xl p-4 sm:p-8 space-y-3.5 sm:space-y-4 text-sm leading-relaxed text-inkSub"></article>
+      <article id="guide-article" class="lg:col-span-8 min-w-0 bg-panel border border-line rounded-xl p-4 sm:p-8 space-y-3.5 sm:space-y-4 text-sm leading-relaxed text-inkSub"></article>
     </div>
   </section>
 
   <!-- TERTIARY VIEW: Legal, Disclosures & Privacy Center -->
   <section id="view-legal" class="hidden flex-1 max-w-5xl w-full mx-auto px-4 py-5 sm:py-8 space-y-4 sm:space-y-6">
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-line pb-4 sm:pb-5">
-      <div>
-        <h1 class="text-xl sm:text-2xl font-bold text-ink">Legal, Disclosures &amp; Privacy Center</h1>
+      <div class="min-w-0">
+        <h1 class="text-xl sm:text-2xl font-bold text-ink break-words">Legal, Disclosures &amp; Privacy Center</h1>
         <p class="text-xs sm:text-sm text-inkMuted mt-1">HushScout LLC &bull; 4539 N 22nd St, Ste R, Phoenix, AZ 85016</p>
       </div>
       <a href="#ammo" onclick="navigateHash('#ammo', event)"
@@ -578,7 +578,7 @@
       }
     }
 
-    // 6 Original Technical Reference & Buyer Guides (Styled in matching Legal-style boxes)
+    // 6 Original Technical Reference & Buyer Guides
     const GUIDES = [
       {
         id: 'hub-standard',
@@ -586,14 +586,14 @@
         title: 'HUB 1.375x24 Mount Compatibility & Blast Chamber Depth',
         summary: 'How the universal 1.375"-24 TPI rear mount standard works and how to measure muzzle device overhang.',
         body: `
-          <h2 class="text-lg sm:text-xl font-bold text-ink">HUB 1.375x24 Mount Compatibility &amp; Blast Chamber Depth</h2>
+          <h2 class="text-lg sm:text-xl font-bold text-ink break-words">HUB 1.375x24 Mount Compatibility &amp; Blast Chamber Depth</h2>
           <div class="bg-obsidian border border-line rounded-lg p-3.5 sm:p-4 space-y-2">
             <div class="text-[11px] font-mono uppercase tracking-wider text-accent font-semibold">Universal HUB Standard</div>
-            <p class="text-xs sm:text-sm text-inkSub">The <strong>1.375&Prime;&ndash;24 TPI</strong> internal rear thread pattern (commonly labeled <strong>HUB</strong> or <strong>Bravo</strong>) allows a single suppressor body to accept mounting adapters across multiple ecosystems—including Plan B / Rearden, KeyMo, ASR, Xeno, and Direct Thread.</p>
+            <p class="text-xs sm:text-sm text-inkSub break-words">The <strong>1.375&Prime;&ndash;24 TPI</strong> internal rear thread pattern (commonly labeled <strong>HUB</strong> or <strong>Bravo</strong>) allows a single suppressor body to accept mounting adapters across multiple ecosystems—including Plan B / Rearden, KeyMo, ASR, Xeno, and Direct Thread.</p>
           </div>
           <div class="bg-obsidian border border-line rounded-lg p-3.5 sm:p-4 space-y-2">
             <div class="text-[11px] font-mono uppercase tracking-wider text-accent font-semibold">Blast-Chamber Depth &amp; Overrun</div>
-            <p class="text-xs sm:text-sm text-inkSub">Even when both the suppressor and adapter share 1.375x24 HUB threads, verify <strong>blast-chamber depth</strong> (distance from the rear face of the suppressor to the first blast baffle) against your muzzle device's forward protrusion:</p>
+            <p class="text-xs sm:text-sm text-inkSub break-words">Even when both the suppressor and adapter share 1.375x24 HUB threads, verify <strong>blast-chamber depth</strong> (distance from the rear face of the suppressor to the first blast baffle) against your muzzle device's forward protrusion:</p>
             <ul class="list-disc pl-5 space-y-1.5 text-xs sm:text-sm text-inkSub">
               <li><strong>Compact adapters (e.g., Rearden Atlas, Xeno):</strong> Add minimal overall length, meaning long flash hiders or three-prong devices extend deeper into the blast chamber.</li>
               <li><strong>Extended adapters (e.g., KeyMo, ASR):</strong> Move the muzzle device further rearward, providing extra clearance for longer brakes and flash hiders at the cost of additional length and weight.</li>
@@ -608,10 +608,10 @@
         title: 'Subsonic Velocity (<1,050 fps) & Semi-Auto Cycling Basics',
         summary: 'Why barrel length changes muzzle velocity and how projectile weight affects bolt cycling.',
         body: `
-          <h2 class="text-lg sm:text-xl font-bold text-ink">Subsonic Velocity (&lt;1,050 fps) &amp; Semi-Auto Cycling Basics</h2>
+          <h2 class="text-lg sm:text-xl font-bold text-ink break-words">Subsonic Velocity (&lt;1,050 fps) &amp; Semi-Auto Cycling Basics</h2>
           <div class="bg-obsidian border border-line rounded-lg p-3.5 sm:p-4 space-y-2">
             <div class="text-[11px] font-mono uppercase tracking-wider text-accent font-semibold">Acoustic Threshold</div>
-            <p class="text-xs sm:text-sm text-inkSub">The speed of sound at standard sea-level temperatures (~68&deg;F / 20&deg;C) is roughly <strong>1,125 fps</strong>, dropping closer to <strong>1,050&ndash;1,080 fps</strong> in colder ambient air. Loads published under 1,050 fps maintain a reliable margin below the transonic threshold where supersonic crack occurs.</p>
+            <p class="text-xs sm:text-sm text-inkSub break-words">The speed of sound at standard sea-level temperatures (~68&deg;F / 20&deg;C) is roughly <strong>1,125 fps</strong>, dropping closer to <strong>1,050&ndash;1,080 fps</strong> in colder ambient air. Loads published under 1,050 fps maintain a reliable margin below the transonic threshold where supersonic crack occurs.</p>
           </div>
           <div class="bg-obsidian border border-line rounded-lg p-3.5 sm:p-4 space-y-2">
             <div class="text-[11px] font-mono uppercase tracking-wider text-accent font-semibold">Barrel Length &amp; Cycling</div>
@@ -629,10 +629,10 @@
         title: 'How Pre-Tax Landed Cost & CPR Math Works',
         summary: 'Eliminating low-sticker / high-shipping distortion across ammunition, mounts, and NFA items.',
         body: `
-          <h2 class="text-lg sm:text-xl font-bold text-ink">How Pre-Tax Landed Cost &amp; CPR Math Works</h2>
+          <h2 class="text-lg sm:text-xl font-bold text-ink break-words">How Pre-Tax Landed Cost &amp; CPR Math Works</h2>
           <div class="bg-obsidian border border-line rounded-lg p-3.5 sm:p-4 space-y-2">
             <div class="text-[11px] font-mono uppercase tracking-wider text-accent font-semibold">Why Sticker Price Misleads</div>
-            <p class="text-xs sm:text-sm text-inkSub">Traditional deal listings often sort strictly by base item price, allowing a listing with a $10 lower sticker price and a $24 shipping surcharge to outrank a free-shipping retailer that actually costs less at checkout.</p>
+            <p class="text-xs sm:text-sm text-inkSub break-words">Traditional deal listings often sort strictly by base item price, allowing a listing with a $10 lower sticker price and a $24 shipping surcharge to outrank a free-shipping retailer that actually costs less at checkout.</p>
           </div>
           <div class="bg-obsidian border border-line rounded-lg p-3.5 sm:p-4 space-y-2">
             <div class="text-[11px] font-mono uppercase tracking-wider text-accent font-semibold">Landed Cost Formulas</div>
@@ -641,7 +641,7 @@
               <div>Mount Pre-Tax Landed Price = Unit Price + Shipping</div>
               <div>Suppressor Pre-Tax Landed Price = Item Price + Shipping + Est. Dealer Transfer</div>
             </div>
-            <p class="text-xs sm:text-sm text-inkSub pt-1">Because sales and excise taxes vary by buyer shipping ZIP code and retailer nexus, HushScout displays <strong>Pre-Tax Landed Cost</strong> by default and provides an optional <strong>Est. Tax %</strong> field in the filter bar so you can dial in your local tax rate directly.</p>
+            <p class="text-xs sm:text-sm text-inkSub pt-1 break-words">Because sales and excise taxes vary by buyer shipping ZIP code and retailer nexus, HushScout displays <strong>Pre-Tax Landed Cost</strong> by default and provides an optional <strong>Est. Tax %</strong> field in the filter bar so you can dial in your local tax rate directly.</p>
           </div>
         `
       },
@@ -651,10 +651,10 @@
         title: 'Quick-Detach Mount Ecosystems Compared',
         summary: 'Trade-offs in weight, overall length, repeatability, and carbon lock across Plan B, KeyMo, ASR, and Xeno.',
         body: `
-          <h2 class="text-lg sm:text-xl font-bold text-ink">Quick-Detach Mount Ecosystems Compared</h2>
+          <h2 class="text-lg sm:text-xl font-bold text-ink break-words">Quick-Detach Mount Ecosystems Compared</h2>
           <div class="bg-obsidian border border-line rounded-lg p-3.5 sm:p-4 space-y-2">
             <div class="text-[11px] font-mono uppercase tracking-wider text-accent font-semibold">Choosing a Mounting System</div>
-            <p class="text-xs sm:text-sm text-inkSub">Choosing between direct thread and a quick-detach taper mount comes down to whether a suppressor lives permanently on one host or moves across multiple firearms:</p>
+            <p class="text-xs sm:text-sm text-inkSub break-words">Choosing between direct thread and a quick-detach taper mount comes down to whether a suppressor lives permanently on one host or moves across multiple firearms:</p>
             <ul class="list-disc pl-5 space-y-1.5 text-xs sm:text-sm text-inkSub">
               <li><strong>Direct Thread (1/2x28, 5/8x24):</strong> Lightest and shortest possible configuration with zero sacrificial muzzle device cost. Best suited for dedicated hosts where periodic thread-tightness checks are part of your routine.</li>
               <li><strong>Taper-Before-Threads (Plan B / Rearden, Xeno):</strong> Places a precision conical taper ahead of the threads, sealing carbon fouling away from the threads and preventing carbon lock without mechanical ratchets. Xeno uses left-hand external threads so removing the suppressor tightens rather than loosens the muzzle device.</li>
@@ -669,10 +669,10 @@
         title: 'Suppressor Materials & Barrel Restrictions',
         summary: 'Comparing Titanium, 17-4 Stainless Steel, and Inconel 718 for weight, heat tolerance, and firing schedules.',
         body: `
-          <h2 class="text-lg sm:text-xl font-bold text-ink">Suppressor Materials &amp; Barrel Restrictions</h2>
+          <h2 class="text-lg sm:text-xl font-bold text-ink break-words">Suppressor Materials &amp; Barrel Restrictions</h2>
           <div class="bg-obsidian border border-line rounded-lg p-3.5 sm:p-4 space-y-2">
             <div class="text-[11px] font-mono uppercase tracking-wider text-accent font-semibold">Metallurgy &amp; Firing Limits</div>
-            <p class="text-xs sm:text-sm text-inkSub">Suppressor metallurgy dictates both weight at the end of the muzzle and minimum barrel length limits:</p>
+            <p class="text-xs sm:text-sm text-inkSub break-words">Suppressor metallurgy dictates both weight at the end of the muzzle and minimum barrel length limits:</p>
             <ul class="list-disc pl-5 space-y-1.5 text-xs sm:text-sm text-inkSub">
               <li><strong>Grade 5 Titanium:</strong> Highest strength-to-weight ratio (often 7&ndash;11 oz for full-size .30 cal cans). Ideal for bolt-action hunting rifles and moderate firing schedules; maximum operating temperature is typically ~800&deg;F before accelerated baffle erosion occurs.</li>
               <li><strong>17-4 PH Stainless Steel:</strong> Durable, cost-effective, and tolerant of short-barrel blast pressures (commonly rated down to 10.3&Prime; 5.56 NATO) while weighing roughly 3&ndash;5 oz more than equivalent titanium designs.</li>
@@ -687,11 +687,11 @@
         title: 'Understanding MAP Pricing & Cart-Only Deals',
         summary: 'Why certain listings mask raw dollar figures and link directly to the merchant page.',
         body: `
-          <h2 class="text-lg sm:text-xl font-bold text-ink">Understanding MAP Pricing &amp; Cart-Only Deals</h2>
+          <h2 class="text-lg sm:text-xl font-bold text-ink break-words">Understanding MAP Pricing &amp; Cart-Only Deals</h2>
           <div class="bg-obsidian border border-line rounded-lg p-3.5 sm:p-4 space-y-2">
             <div class="text-[11px] font-mono uppercase tracking-wider text-accent font-semibold">MAP Compliance</div>
-            <p class="text-xs sm:text-sm text-inkSub">Many manufacturers enforce <strong>Minimum Advertised Price (MAP)</strong> policies governing the lowest price a retailer or third-party search portal may publicly advertise on a listing page.</p>
-            <p class="text-xs sm:text-sm text-inkSub">When a listing carries the <span class="text-amberWarn font-medium">MAP Restricted &mdash; Check Retailer</span> badge on HushScout.com, raw pricing is intentionally masked on the search card to respect manufacturer and partner feed rules. Clicking <strong>Check Retailer Price &nearr;</strong> takes you directly to the authorized merchant's product page.</p>
+            <p class="text-xs sm:text-sm text-inkSub break-words">Many manufacturers enforce <strong>Minimum Advertised Price (MAP)</strong> policies governing the lowest price a retailer or third-party search portal may publicly advertise on a listing page.</p>
+            <p class="text-xs sm:text-sm text-inkSub break-words">When a listing carries the <span class="text-amberWarn font-medium">MAP Restricted &mdash; Check Retailer</span> badge on HushScout.com, raw pricing is intentionally masked on the search card to respect manufacturer and partner feed rules. Clicking <strong>Check Retailer Price &nearr;</strong> takes you directly to the authorized merchant's product page.</p>
           </div>
         `
       }
@@ -1063,7 +1063,7 @@
       const mobileSelect = document.getElementById('mobile-guide-select');
       if (mobileSelect) {
         mobileSelect.innerHTML = GUIDES.map(
-          (g) => `<option value="${g.id}">${g.badge} — ${g.title}</option>`
+          (g) => `<option value="${g.id}">${g.badge}</option>`
         ).join('');
       }
 
