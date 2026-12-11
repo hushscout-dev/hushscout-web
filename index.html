@@ -178,8 +178,8 @@
           <label for="sort-by" class="block text-xs font-medium text-inkMuted mb-1.5">Sort Order</label>
           <select id="sort-by" onchange="renderListings()"
             class="w-full min-w-0 rounded-lg bg-obsidian border border-line px-3 py-2.5 text-sm text-ink focus:outline-none focus:border-accent">
-            <option value="true_unit">Lowest Pre-Tax Unit Cost First</option>
-            <option value="landed_price">Lowest Pre-Tax Landed Cost</option>
+            <option value="true_unit">Lowest Total Landed Cost Per Round (CPR)</option>
+            <option value="landed_price">Lowest Total Landed Cost Per Unit</option>
             <option value="vendor_asc">Retailer (A&ndash;Z)</option>
           </select>
         </div>
@@ -818,6 +818,7 @@
     function populateSecondaryFilter() {
       const label = document.getElementById('filter-secondary-label');
       const select = document.getElementById('filter-secondary');
+      const sortSelect = document.getElementById('sort-by');
       const items = CATALOG[activeTab] || [];
 
       if (activeTab === 'ammo') {
@@ -826,12 +827,23 @@
         select.innerHTML =
           `<option value="ALL">All Subsonic Calibers (${items.length})</option>` +
           calibers.map((c) => `<option value="${c}">${c}</option>`).join('');
+
+        sortSelect.innerHTML = `
+          <option value="true_unit">Lowest Total Landed Cost Per Round (CPR)</option>
+          <option value="landed_price">Lowest Total Landed Cost Per Unit</option>
+          <option value="vendor_asc">Retailer (A&ndash;Z)</option>
+        `;
       } else if (activeTab === 'mounts') {
         label.textContent = 'Mount Ecosystem';
         const ecosystems = [...new Set(items.map((i) => i.ecosystem).filter(Boolean))];
         select.innerHTML =
           `<option value="ALL">All Mount Ecosystems (${items.length})</option>` +
           ecosystems.map((e) => `<option value="${e}">${e}</option>`).join('');
+
+        sortSelect.innerHTML = `
+          <option value="landed_price">Lowest Total Landed Cost Per Unit</option>
+          <option value="vendor_asc">Retailer (A&ndash;Z)</option>
+        `;
       } else {
         label.textContent = 'Caliber / Material';
         const calibers = [...new Set(items.map((i) => i.caliber).filter(Boolean))];
@@ -843,13 +855,20 @@
           `</optgroup><optgroup label="Tube / Baffle Material">` +
           materials.map((m) => `<option value="mat:${m}">${m}</option>`).join('') +
           `</optgroup>`;
+
+        sortSelect.innerHTML = `
+          <option value="landed_price">Lowest Total Landed Cost Per Unit</option>
+          <option value="vendor_asc">Retailer (A&ndash;Z)</option>
+        `;
       }
+
+      sortSelect.selectedIndex = 0;
     }
 
     function resetFilters() {
       document.getElementById('filter-search').value = '';
       document.getElementById('filter-secondary').value = 'ALL';
-      document.getElementById('sort-by').value = 'true_unit';
+      document.getElementById('sort-by').selectedIndex = 0;
       document.getElementById('filter-tax-rate').value = '0';
       document.getElementById('filter-free-ship').checked = false;
       renderListings();
