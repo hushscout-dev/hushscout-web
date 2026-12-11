@@ -672,7 +672,7 @@
       }
     ];
 
-    // Legal & Disclosure Documents (Clean left-aligned blocks with intentional line breaks)
+    // Legal & Disclosure Documents (Consistent tile structure across all tabs)
     const LEGAL_DOCS = {
       affiliate: `
         <h2 class="text-lg sm:text-xl font-bold text-ink">FTC Affiliate &amp; Partner Disclosure</h2>
@@ -690,7 +690,8 @@
         <div class="bg-obsidian border border-line rounded-lg p-3.5 sm:p-4 space-y-1">
           <div class="text-[11px] font-mono uppercase tracking-wider text-accent font-semibold">Effective Date &amp; Operator</div>
           <div class="text-xs sm:text-sm text-ink font-medium">December 2026</div>
-          <div class="text-xs sm:text-sm text-inkSub">HushScout LLC &bull; 4539 N 22nd St, Ste R, Phoenix, AZ 85016</div>
+          <div class="text-xs sm:text-sm text-inkSub">HushScout LLC</div>
+          <div class="text-xs sm:text-sm text-inkSub">4539 N 22nd St, Ste R, Phoenix, AZ 85016</div>
         </div>
         <div class="bg-obsidian border border-line rounded-lg p-3.5 sm:p-4 space-y-2">
           <div class="text-[11px] font-mono uppercase tracking-wider text-accent font-semibold">Data Minimization &amp; Alerts</div>
@@ -698,7 +699,7 @@
         </div>
         <div class="bg-obsidian border border-line rounded-lg p-3.5 sm:p-4 space-y-1">
           <div class="text-[11px] font-mono uppercase tracking-wider text-accent font-semibold">Privacy Requests</div>
-          <p class="text-xs sm:text-sm text-inkSub">Email <a href="mailto:admin@hushscout.com" class="text-accent underline">admin@hushscout.com</a> for privacy questions or data deletion.</p>
+          <p class="text-xs sm:text-sm text-inkSub"><a href="mailto:admin@hushscout.com" class="text-accent underline">Submit</a> a request for privacy questions or data deletion.</p>
         </div>
       `,
       terms: `
@@ -718,7 +719,10 @@
       `,
       about: `
         <h2 class="text-lg sm:text-xl font-bold text-ink">About &amp; Contact</h2>
-        <p><strong>HushScout.com</strong> is a price comparison and compatibility portal operated by <strong>HushScout LLC</strong> (an Arizona LLC) for subsonic ammo, HUB 1.375&times;24 mounts, and suppressors—built around clear specs and landed cost without rating clutter.</p>
+        <div class="bg-obsidian border border-line rounded-lg p-3.5 sm:p-4 space-y-1.5">
+          <div class="text-[11px] font-mono uppercase tracking-wider text-accent font-semibold">Overview</div>
+          <p class="text-xs sm:text-sm text-inkSub"><strong>HushScout.com</strong> is a price comparison and compatibility portal operated by <strong>HushScout LLC</strong> (an Arizona LLC) for subsonic ammo, HUB 1.375&times;24 mounts, and suppressors—built around clear specs and landed cost without rating clutter.</p>
+        </div>
         <div class="bg-obsidian border border-line rounded-lg p-3.5 sm:p-4 grid grid-cols-1 sm:grid-cols-2 gap-3 text-ink text-xs sm:text-sm">
           <div>
             <div class="text-[11px] font-mono uppercase tracking-wider text-inkMuted">Entity</div>
