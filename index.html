@@ -204,7 +204,7 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-3 text-inkMuted">
-          <span id="pricing-basis-note">Pre-Tax Landed Cost = Item + Shipping + Est. Transfer (excl. buyer sales/excise tax)</span>
+          <span id="pricing-basis-note">Pre-Tax Landed Cost = Item + Shipping + Est. Transfer (excl. buyer taxes)</span>
           <button type="button" onclick="resetFilters()" class="text-accent hover:underline font-medium">Reset</button>
         </div>
       </div>
@@ -217,7 +217,7 @@
     <div class="bg-panelAlt/60 border border-line/80 rounded-xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-inkSub">
       <p class="leading-snug">
         <span class="font-semibold text-accent">Affiliate Notice:</span>
-        Outbound links may earn HushScout LLC a commission at no extra cost to you. Results are price- and spec-sorted.
+        Outbound links may earn HushScout LLC a commission at no extra cost to you. Results are sorted by price and specs.
       </p>
       <a href="#legal-affiliate" onclick="navigateHash('#legal-affiliate', event)" class="text-accent hover:underline shrink-0 font-medium">Full Disclosure</a>
     </div>
@@ -663,13 +663,13 @@
       }
     ];
 
-    // Legal & Disclosure Documents (Structured blocks matching About & Contact)
+    // Legal & Disclosure Documents (Clean left-aligned blocks with balanced line breaks)
     const LEGAL_DOCS = {
       affiliate: `
         <h2 class="text-lg sm:text-xl font-bold text-ink">FTC Affiliate &amp; Partner Disclosure</h2>
         <div class="bg-obsidian border border-line rounded-lg p-3.5 sm:p-4 space-y-2">
           <div class="text-[11px] font-mono uppercase tracking-wider text-accent font-semibold">Partner Commissions</div>
-          <p class="text-xs sm:text-sm text-inkSub"><strong>HushScout.com</strong> is operated by <strong>HushScout LLC</strong> (4539 N 22nd St, Ste R, Phoenix, AZ 85016). Clicking outbound links or buying through partner links may earn HushScout LLC a commission at no extra cost to you.</p>
+          <p class="text-xs sm:text-sm text-inkSub"><strong>HushScout.com</strong> is operated by <strong>HushScout LLC</strong> (4539 N 22nd St, Ste R, Phoenix, AZ 85016). Outbound or partner links may earn HushScout LLC a commission at no cost to you.</p>
         </div>
         <div class="bg-obsidian border border-line rounded-lg p-3.5 sm:p-4 space-y-2">
           <div class="text-[11px] font-mono uppercase tracking-wider text-accent font-semibold">Objective Ordering &amp; MAP Rules</div>
@@ -680,7 +680,7 @@
         <h2 class="text-lg sm:text-xl font-bold text-ink">Privacy Policy</h2>
         <div class="bg-obsidian border border-line rounded-lg p-3.5 sm:p-4 space-y-1">
           <div class="text-[11px] font-mono uppercase tracking-wider text-accent font-semibold">Effective Date &amp; Operator</div>
-          <p class="text-xs sm:text-sm text-ink">December 2026 &bull; HushScout LLC, 4539 N 22nd St, Ste R, Phoenix, AZ 85016</p>
+          <p class="text-xs sm:text-sm text-ink">December 2026 &bull; HushScout LLC &bull; 4539 N 22nd St, Ste R, Phoenix, AZ 85016</p>
         </div>
         <div class="bg-obsidian border border-line rounded-lg p-3.5 sm:p-4 space-y-2">
           <div class="text-[11px] font-mono uppercase tracking-wider text-accent font-semibold">Data Minimization &amp; Alerts</div>
@@ -688,7 +688,7 @@
         </div>
         <div class="bg-obsidian border border-line rounded-lg p-3.5 sm:p-4 space-y-1">
           <div class="text-[11px] font-mono uppercase tracking-wider text-accent font-semibold">Privacy Requests</div>
-          <p class="text-xs sm:text-sm text-inkSub">Contact <a href="mailto:admin@hushscout.com" class="text-accent underline">admin@hushscout.com</a> for privacy questions or data deletion.</p>
+          <p class="text-xs sm:text-sm text-inkSub">Email <a href="mailto:admin@hushscout.com" class="text-accent underline">admin@hushscout.com</a> for privacy questions or data deletion.</p>
         </div>
       `,
       terms: `
@@ -698,7 +698,7 @@
           <p class="text-xs sm:text-sm text-inkSub">HushScout.com provides price comparison and technical compatibility data. HushScout LLC is not an FFL or SOT and does not sell, transfer, or ship firearms, ammunition, or NFA items.</p>
         </div>
         <div class="bg-obsidian border border-line rounded-lg p-3.5 sm:p-4 space-y-1.5">
-          <div class="text-[11px] font-mono uppercase tracking-wider text-accent font-semibold">02 &bull; Age &amp; Legal Eligibility (18+ / 21+ &amp; NFA)</div>
+          <div class="text-[11px] font-mono uppercase tracking-wider text-accent font-semibold">02 &bull; Age &amp; Legal Eligibility (18+ / 21+)</div>
           <p class="text-xs sm:text-sm text-inkSub">Users must follow federal, state, and local laws. Purchasers must be <strong>21+</strong> for suppressors (NFA items) or handgun ammo from a licensed dealer, and <strong>18+</strong> for rifle or rimfire ammo. Retailers verify state and local eligibility at checkout.</p>
         </div>
         <div class="bg-obsidian border border-line rounded-lg p-3.5 sm:p-4 space-y-1.5">
@@ -825,8 +825,8 @@
       const hasTax = taxRate > 0;
 
       document.getElementById('pricing-basis-note').textContent = hasTax
-        ? `Est. Post-Tax Landed Cost (incl. ${taxRate.toFixed(1)}% user tax est. + Shipping + Est. Transfer)`
-        : 'Pre-Tax Landed Cost = Item + Shipping + Est. Transfer (excl. buyer sales/excise tax)';
+        ? `Est. Post-Tax Landed Cost (incl. ${taxRate.toFixed(1)}% tax est. + Shipping + Est. Transfer)`
+        : 'Pre-Tax Landed Cost = Item + Shipping + Est. Transfer (excl. buyer taxes)';
 
       let rows = [...(CATALOG[activeTab] || [])].filter((item) => {
         if (freeShipOnly && !item.freeShipping) return false;
