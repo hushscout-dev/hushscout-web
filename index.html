@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HushScout — Subsonic Ammo, HUB Mounts &amp; Suppressor Search</title>
-  <meta name="description" content="Objective technical specs, compatibility data, and pre-tax landed pricing for subsonic ammunition (<1,050 fps), HUB 1.375x24 mounts, and suppressors." />
-  <meta property="og:title" content="HushScout.com — Subsonic Ammo, HUB Mounts & Suppressor Search" />
-  <meta property="og:description" content="Compare pre-tax landed cost-per-round, HUB 1.375x24 mount specs, and suppressor barrel ratings with zero third-party rating friction." />
+  <title>HushScout — Subsonic Ammo, Mounts, Pistons &amp; Suppressor Search</title>
+  <meta name="description" content="Objective technical specs, compatibility data, and pre-tax landed pricing for subsonic ammunition (<1,050 fps), suppressor mounts, pistons, muzzle devices, and all suppressor types." />
+  <meta property="og:title" content="HushScout.com — Subsonic Ammo, Mounts & Suppressor Search" />
+  <meta property="og:description" content="Compare pre-tax landed cost-per-round, suppressor mounts (HUB, Alpha, Charlie, Tri-Lug, Pistons, QD & Direct Thread), and all suppressor types with zero third-party rating friction." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://hushscout.com/" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23121722' stroke='%2338bdf8' stroke-width='3'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-weight='bold' font-size='26' fill='%2338bdf8'%3EHS%3C/text%3E%3C/svg%3E" />
@@ -116,7 +116,7 @@
 
   <!-- PRIMARY VIEW: 3-Tab Search & Compatibility Aggregator -->
   <main id="view-portal" class="flex-1 max-w-7xl w-full mx-auto px-4 py-4 md:py-6 space-y-4 md:space-y-5">
-    <!-- 3-Tab Switcher (Tab 01 / Tab 02 / Tab 03 labels removed) -->
+    <!-- 3-Tab Switcher -->
     <div class="grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-3.5" role="tablist" aria-label="Product Categories">
       <button type="button" id="tab-ammo" onclick="navigateHash('#ammo')" role="tab" aria-selected="true"
         class="tab-btn p-3.5 md:p-4 rounded-xl border border-accent bg-panelAlt text-left transition">
@@ -130,10 +130,10 @@
       <button type="button" id="tab-mounts" onclick="navigateHash('#mounts')" role="tab" aria-selected="false"
         class="tab-btn p-3.5 md:p-4 rounded-xl border border-line bg-panel hover:border-accent/50 text-left transition">
         <div class="flex items-center justify-end gap-2">
-          <span class="text-xs px-2 py-0.5 rounded-md bg-chip border border-line text-inkSub font-medium whitespace-nowrap">HUB 1.375x24</span>
+          <span class="text-xs px-2 py-0.5 rounded-md bg-chip border border-line text-inkSub font-medium whitespace-nowrap">All Mount Systems</span>
         </div>
-        <div class="text-base font-semibold text-ink mt-1">HUB Mounts &amp; Muzzle Devices</div>
-        <p class="text-xs text-inkMuted mt-1">Plan B / Rearden, KeyMo, ASR, Xeno, Direct Thread pitches &amp; blast-chamber clearance</p>
+        <div class="text-base font-semibold text-ink mt-1">Mounts, Pistons &amp; Muzzle Devices</div>
+        <p class="text-xs text-inkMuted mt-1">HUB, Alpha, Charlie, Plan B, KeyMo, ASR, Xeno, Tri-Lug, Pistons, Direct Thread &amp; Reflex</p>
       </button>
 
       <button type="button" id="tab-suppressors" onclick="navigateHash('#suppressors')" role="tab" aria-selected="false"
@@ -142,7 +142,7 @@
           <span class="text-xs px-2 py-0.5 rounded-md bg-chip border border-line text-inkSub font-medium whitespace-nowrap">Landed + Transfer</span>
         </div>
         <div class="text-base font-semibold text-ink mt-1">Suppressors</div>
-        <p class="text-xs text-inkMuted mt-1">Caliber rating, Ti / Inconel / SS, HUB rear threads, barrel minimums &amp; transfer math</p>
+        <p class="text-xs text-inkMuted mt-1">Rifle, pistol, rimfire &amp; PCC cans; flow-through, 3D-printed &amp; baffle designs; mount &amp; barrel specs</p>
       </button>
     </div>
 
@@ -161,7 +161,7 @@
         <div class="lg:col-span-4 min-w-0">
           <label for="filter-search" class="block text-xs font-medium text-inkMuted mb-1.5">Keyword / Caliber / Spec</label>
           <input id="filter-search" oninput="renderListings()" type="text"
-            placeholder="e.g. 147gr, 300 BLK, Rearden, 5/8x24, Titanium..."
+            placeholder="e.g. 147gr, 300 BLK, Tri-Lug, Piston, HUB, Flow-Through..."
             class="w-full min-w-0 rounded-lg bg-obsidian border border-line px-3 py-2.5 text-sm text-ink placeholder-inkMuted/70 focus:outline-none focus:border-accent" />
         </div>
 
@@ -487,6 +487,40 @@
           belowMap: false,
           techNote: 'Left-hand external threads prevent mount loosening when removing suppressor from barrel.',
           url: 'https://www.midwayusa.com'
+        },
+        {
+          id: 'mount-3',
+          vertical: 'hub_mount',
+          vendor: 'Silencer Shop',
+          title: 'SilencerCo Alpha 3-Lug Mount — 9mm (1.125x28)',
+          ecosystem: 'Tri-Lug (3-Lug)',
+          thread: '1.125x28 Alpha',
+          unitPrice: 135.00,
+          shipping: 0,
+          transferEst: 0,
+          freeShipping: true,
+          inStock: true,
+          mapProtected: false,
+          belowMap: false,
+          techNote: 'Push-and-twist HK-pattern 9mm 3-lug adapter for Alpha-threaded pistol and PCC suppressors.',
+          url: 'https://www.silencershop.com'
+        },
+        {
+          id: 'mount-4',
+          vertical: 'hub_mount',
+          vendor: 'Rugged Suppressors',
+          title: 'Rugged Piston — 1/2x28 (Obsidian 9 / Obsidian 45)',
+          ecosystem: 'Nielsen Pistons & Boosters',
+          thread: '1/2x28 Barrel',
+          unitPrice: 80.00,
+          shipping: 7.50,
+          transferEst: 0,
+          freeShipping: false,
+          inStock: true,
+          mapProtected: false,
+          belowMap: false,
+          techNote: 'Required for Browning-style tilt-barrel handguns; replace with a fixed barrel spacer for PCC hosts.',
+          url: 'https://ruggedsuppressors.com'
         }
       ],
       suppressors: [
@@ -508,6 +542,63 @@
           belowMap: false,
           techNote: 'Industry-standard 1.375x24 HUB rear threads; rated up to .300 Win Mag.',
           url: 'https://silencerco.com'
+        },
+        {
+          id: 'sup-2',
+          vertical: 'suppressor',
+          vendor: 'HUXWRX',
+          title: 'FLOW 556k — 3D-Printed Flow-Through Suppressor (5.56 NATO)',
+          caliber: '5.56 NATO',
+          material: '17-4 Stainless (3D-Printed DMLS)',
+          hubSpec: 'Proprietary QD (HUXWRX)',
+          barrelMin: 'No Barrel Length Restrictions',
+          itemPrice: 1129.00,
+          shipping: 0,
+          transferEst: 0,
+          freeShipping: true,
+          inStock: true,
+          mapProtected: true,
+          belowMap: false,
+          techNote: 'Additive-manufactured Flow-Through geometry vents gas forward to minimize backpressure and gas-to-face.',
+          url: 'https://huxwrx.com'
+        },
+        {
+          id: 'sup-3',
+          vertical: 'suppressor',
+          vendor: 'Rugged Suppressors',
+          title: 'Obsidian 9 — Modular Pistol / PCC Suppressor (9mm)',
+          caliber: '9mm',
+          material: '17-4 Stainless / 7075-T6 Aluminum',
+          hubSpec: '1.125x28 Alpha / Booster',
+          barrelMin: 'Belt-Fed Rated (9mm)',
+          itemPrice: 669.00,
+          shipping: 0,
+          transferEst: 0,
+          freeShipping: true,
+          inStock: true,
+          mapProtected: true,
+          belowMap: false,
+          techNote: 'Modular full/short configuration with integrated Nielsen booster; accepts Alpha 3-lug or fixed-barrel mounts.',
+          url: 'https://ruggedsuppressors.com'
+        },
+        {
+          id: 'sup-4',
+          vertical: 'suppressor',
+          vendor: 'Dead Air',
+          title: 'Mask HD — User-Serviceable Rimfire Suppressor (.22 LR)',
+          caliber: '.22 LR',
+          material: 'Titanium / 17-4 Stainless',
+          hubSpec: '1/2x28 Direct Thread',
+          barrelMin: 'No Barrel Length Restrictions',
+          itemPrice: 459.00,
+          shipping: 0,
+          transferEst: 0,
+          freeShipping: true,
+          inStock: true,
+          mapProtected: true,
+          belowMap: false,
+          techNote: 'User-serviceable shielded stainless baffles for easy lead/carbon cleaning; rated up to 5.7x28mm.',
+          url: 'https://deadairsilencers.com'
         }
       ]
     };
@@ -575,7 +666,7 @@
       }
     }
 
-    // Technical Reference & Buyer Guides (Ordered for immediate utility first)
+    // Technical Reference & Buyer Guides (Ordered for immediate utility first; covers all suppressor & mount types)
     const GUIDES = [
       {
         id: 'true-otd-math',
@@ -592,7 +683,7 @@
             <div class="text-[11px] font-mono uppercase tracking-wider text-accent font-semibold">Landed Cost Formulas</div>
             <div class="font-mono text-xs space-y-1 text-ink overflow-x-auto">
               <div>Ammo Pre-Tax Landed CPR = (Item Price + Shipping) &divide; Total Rounds</div>
-              <div>Mount Pre-Tax Landed Price = Unit Price + Shipping</div>
+              <div>Mount / Piston Pre-Tax Landed Price = Unit Price + Shipping</div>
               <div>Suppressor Pre-Tax Landed Price = Item Price + Shipping + Est. Dealer Transfer</div>
             </div>
             <p class="text-xs sm:text-sm text-inkSub pt-1 break-words">Because sales and excise taxes vary by buyer shipping ZIP code and retailer nexus, HushScout displays <strong>Pre-Tax Landed Cost</strong> by default and provides an optional <strong>Est. Tax %</strong> field in the filter bar so you can dial in your local tax rate directly.</p>
@@ -661,20 +752,25 @@
       {
         id: 'hub-standard',
         badge: 'Mounts & Threading',
-        title: 'HUB 1.375x24 Mount Compatibility & Blast Chamber Depth',
-        summary: 'How the universal 1.375"-24 TPI rear mount standard works and how to measure muzzle device overhang.',
+        title: 'Rear Thread Patterns (HUB, Alpha, Charlie) & Blast Chamber Depth',
+        summary: 'How universal rear thread standards work across rifle and pistol cans and how to verify clearance.',
         body: `
-          <h2 class="text-lg sm:text-xl font-bold text-ink break-words">HUB 1.375x24 Mount Compatibility &amp; Blast Chamber Depth</h2>
+          <h2 class="text-lg sm:text-xl font-bold text-ink break-words">Rear Thread Patterns (HUB, Alpha, Charlie) &amp; Blast Chamber Depth</h2>
           <div class="bg-obsidian border border-line rounded-lg p-3.5 sm:p-4 space-y-2">
-            <div class="text-[11px] font-mono uppercase tracking-wider text-accent font-semibold">Universal HUB Standard</div>
-            <p class="text-xs sm:text-sm text-inkSub break-words">The <strong>1.375&Prime;&ndash;24 TPI</strong> internal rear thread pattern (commonly labeled <strong>HUB</strong> or <strong>Bravo</strong>) allows a single suppressor body to accept mounting adapters across multiple ecosystems—including Plan B / Rearden, KeyMo, ASR, Xeno, and Direct Thread.</p>
+            <div class="text-[11px] font-mono uppercase tracking-wider text-accent font-semibold">Common Rear Thread Standards</div>
+            <ul class="list-disc pl-5 space-y-1.5 text-xs sm:text-sm text-inkSub">
+              <li><strong>1.375&Prime;&ndash;24 TPI (HUB / Bravo):</strong> The most widespread rifle and hybrid suppressor rear thread standard, accepting adapters across Plan B / Rearden, KeyMo, ASR, Xeno, 3-lug HUB, and Direct Thread.</li>
+              <li><strong>1.125&Prime;&ndash;28 TPI (Alpha):</strong> Smaller-diameter rear thread pattern common on 9mm pistol and subgun suppressors (such as SilencerCo Omega 9K/Spectre 9, Rugged Obsidian, and CGS Mod 9) for 3-lug mounts, pistons, and fixed-barrel adapters.</li>
+              <li><strong>1.375&Prime;&ndash;32 TPI (Charlie / Saker):</strong> Taper-indexed rear interface used on heavy-duty cans like the SilencerCo Saker, Chimera, and Velos LBP.</li>
+              <li><strong>Proprietary &amp; Integral Interfaces:</strong> Dedicated cans (such as SureFire SOCOM, HUXWRX FLOW, or rimfire 1/2&times;28 direct-thread cans) use built-in mounting systems rather than swappable rear adapters.</li>
+            </ul>
           </div>
           <div class="bg-obsidian border border-line rounded-lg p-3.5 sm:p-4 space-y-2">
             <div class="text-[11px] font-mono uppercase tracking-wider text-accent font-semibold">Blast-Chamber Depth &amp; Overrun</div>
-            <p class="text-xs sm:text-sm text-inkSub break-words">Even when both the suppressor and adapter share 1.375x24 HUB threads, verify <strong>blast-chamber depth</strong> (distance from the rear face of the suppressor to the first blast baffle) against your muzzle device's forward protrusion:</p>
+            <p class="text-xs sm:text-sm text-inkSub break-words">Even when both the suppressor and adapter share the same rear thread pitch, verify <strong>blast-chamber depth</strong> (distance from the rear face of the suppressor to the first blast baffle) against your muzzle device's forward protrusion:</p>
             <ul class="list-disc pl-5 space-y-1.5 text-xs sm:text-sm text-inkSub">
               <li><strong>Compact adapters (e.g., Rearden Atlas, Xeno):</strong> Add minimal overall length, meaning long flash hiders or three-prong devices extend deeper into the blast chamber.</li>
-              <li><strong>Extended adapters (e.g., KeyMo, ASR):</strong> Move the muzzle device further rearward, providing extra clearance for longer brakes and flash hiders at the cost of additional length and weight.</li>
+              <li><strong>Extended adapters (e.g., Atlas XL, KeyMo, ASR):</strong> Move the muzzle device further rearward, providing extra clearance for longer brakes and flash hiders at the cost of additional length and weight.</li>
               <li><strong>Verify before firing:</strong> Always confirm both the adapter's overrun dimension and the suppressor's maximum muzzle-device depth with the manufacturer.</li>
             </ul>
           </div>
@@ -683,35 +779,47 @@
       {
         id: 'mount-ecosystems',
         badge: 'Hardware Comparison',
-        title: 'Quick-Detach Mount Ecosystems Compared',
-        summary: 'Trade-offs in weight, overall length, repeatability, and carbon lock across Plan B, KeyMo, ASR, and Xeno.',
+        title: 'All Suppressor Mounting Ecosystems Compared',
+        summary: 'Trade-offs across Direct Thread, Taper QD, Mechanical Locking QD, Tri-Lug, Pistons/Boosters, and Reflex mounts.',
         body: `
-          <h2 class="text-lg sm:text-xl font-bold text-ink break-words">Quick-Detach Mount Ecosystems Compared</h2>
+          <h2 class="text-lg sm:text-xl font-bold text-ink break-words">All Suppressor Mounting Ecosystems Compared</h2>
           <div class="bg-obsidian border border-line rounded-lg p-3.5 sm:p-4 space-y-2">
             <div class="text-[11px] font-mono uppercase tracking-wider text-accent font-semibold">Choosing a Mounting System</div>
-            <p class="text-xs sm:text-sm text-inkSub break-words">Choosing between direct thread and a quick-detach taper mount comes down to whether a suppressor lives permanently on one host or moves across multiple firearms:</p>
+            <p class="text-xs sm:text-sm text-inkSub break-words">Different firearm actions and calibers call for different attachment systems:</p>
             <ul class="list-disc pl-5 space-y-1.5 text-xs sm:text-sm text-inkSub">
-              <li><strong>Direct Thread (1/2x28, 5/8x24):</strong> Lightest and shortest possible configuration with zero sacrificial muzzle device cost. Best suited for dedicated hosts where periodic thread-tightness checks are part of your routine.</li>
-              <li><strong>Taper-Before-Threads (Plan B / Rearden, Xeno):</strong> Places a precision conical taper ahead of the threads, sealing carbon fouling away from the threads and preventing carbon lock without mechanical ratchets. Xeno uses left-hand external threads so removing the suppressor tightens rather than loosens the muzzle device.</li>
-              <li><strong>Mechanical Locking QD (KeyMo, ASR):</strong> Incorporates secondary locking collars or ratcheting detents for tactile lock-up confirmation, adding ~2&ndash;4 oz and ~0.7&Prime;&ndash;1.2&Prime; compared to minimalist taper mounts.</li>
+              <li><strong>Direct Thread (1/2&times;28, 5/8&times;24, M13.5&times;1 LH, .578&times;28):</strong> Lightest and shortest possible configuration with zero sacrificial muzzle device cost. Best suited for rimfire hosts, bolt-action rifles, and dedicated setups where periodic thread-tightness checks are part of your routine.</li>
+              <li><strong>Taper-Before-Threads QD (Plan B / Rearden, Xeno, Griffin Dual-Lok / Taper, YHM sRx):</strong> Places a precision conical taper ahead of the threads, sealing carbon fouling away from the threads and preventing carbon lock without bulky ratchets. Xeno uses left-hand external threads so removing the suppressor tightens rather than loosens the muzzle device.</li>
+              <li><strong>Mechanical Locking QD (KeyMo, ASR, SureFire SOCOM, B&amp;T Rotex):</strong> Incorporates secondary locking collars, latches, or ratcheting detents for tactile lock-up confirmation, typically adding ~2&ndash;4 oz and ~0.7&Prime;&ndash;1.2&Prime; compared to minimalist taper mounts.</li>
+              <li><strong>Tri-Lug / 3-Lug (HK-Pattern 9mm &amp; .45 ACP):</strong> Spring-loaded push-and-twist quick-detach standard built for 9mm PCCs and subguns (like MP5, APC9, and Scorpion clones). Fast, tool-free on/off convenience; keep spring/lug maintenance in mind and note that 3-lug is intended for pistol-caliber subguns rather than high-pressure centerfire rifles.</li>
+              <li><strong>Nielsen Devices / Boosters &amp; Pistons (Tilt-Barrel Handguns):</strong> Spring-loaded inertial decouplers required for Browning-style tilt-barrel pistols (Glock, SIG P226/P320, 1911, etc.) so the slide can unlock and cycle reliably with added muzzle weight. Swap the spring for a <strong>fixed barrel spacer</strong> (or direct/3-lug mount) when moving that pistol can onto a fixed-barrel PCC or .300 BLK subsonic host.</li>
+              <li><strong>Over-the-Barrel / Reflex &amp; Proprietary Systems (AE / OCM5, HUXWRX QD):</strong> Reflex mounts telescope backward over the barrel onto a secondary alignment collar to maximize internal volume for a given added length, while proprietary QD systems (such as HUXWRX reverse-thread torque mounts) pair exclusively with their native suppressor bodies.</li>
             </ul>
           </div>
         `
       },
       {
         id: 'materials-barrels',
-        badge: 'Suppressor Metallurgy',
-        title: 'Suppressor Materials & Barrel Restrictions',
-        summary: 'Comparing Titanium, 17-4 Stainless Steel, and Inconel 718 for weight, heat tolerance, and firing schedules.',
+        badge: 'Designs & Metallurgy',
+        title: 'Suppressor Designs, Materials & Barrel Restrictions',
+        summary: 'Comparing baffle stacks, flow-through 3D-printed cans, modular rimfire/pistol cans, metallurgy, and barrel limits.',
         body: `
-          <h2 class="text-lg sm:text-xl font-bold text-ink break-words">Suppressor Materials &amp; Barrel Restrictions</h2>
+          <h2 class="text-lg sm:text-xl font-bold text-ink break-words">Suppressor Designs, Materials &amp; Barrel Restrictions</h2>
+          <div class="bg-obsidian border border-line rounded-lg p-3.5 sm:p-4 space-y-2">
+            <div class="text-[11px] font-mono uppercase tracking-wider text-accent font-semibold">Core Architectures</div>
+            <ul class="list-disc pl-5 space-y-1.5 text-xs sm:text-sm text-inkSub">
+              <li><strong>Traditional Baffle-Stack (Welded or Tubeless):</strong> Maximizes sound suppression at the muzzle by trapping and cooling expanding propellant gases across sequential cones or K-baffles, generally creating higher backpressure on semi-automatic hosts.</li>
+              <li><strong>Flow-Through / Reduced-Backpressure (3D-Printed DMLS):</strong> Additive-manufactured (Direct Metal Laser Sintering) cores build intricate internal gas pathways in a monolithic structure—venting gas forward to reduce bolt velocity, carrier speed, and gas-to-face on DI/piston rifles and PCCs.</li>
+              <li><strong>User-Serviceable &amp; Modular Cans (Rimfire &amp; Pistol):</strong> Designed to disassemble so you can clean lead and carbon buildup from rimfire or cast-bullet shooting, and often allow removing a front module to run in a shorter, lighter configuration.</li>
+            </ul>
+          </div>
           <div class="bg-obsidian border border-line rounded-lg p-3.5 sm:p-4 space-y-2">
             <div class="text-[11px] font-mono uppercase tracking-wider text-accent font-semibold">Metallurgy &amp; Firing Limits</div>
             <p class="text-xs sm:text-sm text-inkSub break-words">Suppressor metallurgy dictates both weight at the end of the muzzle and minimum barrel length limits:</p>
             <ul class="list-disc pl-5 space-y-1.5 text-xs sm:text-sm text-inkSub">
               <li><strong>Grade 5 Titanium:</strong> Highest strength-to-weight ratio (often 7&ndash;11 oz for full-size .30 cal cans). Ideal for bolt-action hunting rifles and moderate firing schedules; maximum operating temperature is typically ~800&deg;F before accelerated baffle erosion occurs.</li>
               <li><strong>17-4 PH Stainless Steel:</strong> Durable, cost-effective, and tolerant of short-barrel blast pressures (commonly rated down to 10.3&Prime; 5.56 NATO) while weighing roughly 3&ndash;5 oz more than equivalent titanium designs.</li>
-              <li><strong>Inconel 718 / Stellite:</strong> Superalloys engineered for extreme heat and high-volume automatic or short-barrel supersonic firing schedules with minimal blast-baffle erosion.</li>
+              <li><strong>Inconel 718 / Stellite / Haynes 282:</strong> Superalloys engineered for extreme heat and high-volume automatic or short-barrel supersonic firing schedules with minimal blast-baffle erosion.</li>
+              <li><strong>7075-T6 Aluminum:</strong> Ultra-lightweight material commonly used in rimfire and pistol-caliber cans; stick to manufacturer cleaning guidance (avoid harsh ultrasonic/dip chemicals on anodized aluminum).</li>
             </ul>
           </div>
         `
@@ -781,7 +889,7 @@
         <h2 class="text-lg sm:text-xl font-bold text-ink">About &amp; Contact</h2>
         <div class="bg-obsidian border border-line rounded-lg p-3.5 sm:p-4 space-y-1.5">
           <div class="text-[11px] font-mono uppercase tracking-wider text-accent font-semibold">Overview</div>
-          <p class="text-xs sm:text-sm text-inkSub"><strong>HushScout.com</strong> is a price comparison and compatibility portal operated by <strong>HushScout LLC</strong> (an Arizona LLC) for subsonic ammo, HUB 1.375&times;24 mounts, and suppressors—built around clear specs and landed cost without rating clutter.</p>
+          <p class="text-xs sm:text-sm text-inkSub"><strong>HushScout.com</strong> is a price comparison and compatibility portal operated by <strong>HushScout LLC</strong> (an Arizona LLC) for subsonic ammo, suppressor mounts, pistons, muzzle devices, and all suppressor types—built around clear specs and landed cost without rating clutter.</p>
         </div>
         <div class="bg-obsidian border border-line rounded-lg p-3.5 sm:p-4 grid grid-cols-1 sm:grid-cols-2 gap-3 text-ink text-xs sm:text-sm">
           <div>
@@ -866,7 +974,7 @@
           <option value="vendor_asc">Retailer (A&ndash;Z)</option>
         `;
       } else if (activeTab === 'mounts') {
-        label.textContent = 'Mount Ecosystem';
+        label.textContent = 'Mount Ecosystem / Type';
         const ecosystems = [...new Set(items.map((i) => i.ecosystem).filter(Boolean))];
         select.innerHTML =
           `<option value="ALL">All Mount Ecosystems (${items.length})</option>` +
@@ -877,14 +985,17 @@
           <option value="vendor_asc">Retailer (A&ndash;Z)</option>
         `;
       } else {
-        label.textContent = 'Caliber / Material';
+        label.textContent = 'Caliber / Mount / Material';
         const calibers = [...new Set(items.map((i) => i.caliber).filter(Boolean))];
+        const mounts = [...new Set(items.map((i) => i.hubSpec).filter(Boolean))];
         const materials = [...new Set(items.map((i) => i.material).filter(Boolean))];
         select.innerHTML =
           `<option value="ALL">All Suppressors (${items.length})</option>` +
           `<optgroup label="Caliber Rating">` +
           calibers.map((c) => `<option value="cal:${c}">${c}</option>`).join('') +
-          `</optgroup><optgroup label="Tube / Baffle Material">` +
+          `</optgroup><optgroup label="Mount / Interface">` +
+          mounts.map((h) => `<option value="mnt:${h}">${h}</option>`).join('') +
+          `</optgroup><optgroup label="Tube / Core Material">` +
           materials.map((m) => `<option value="mat:${m}">${m}</option>`).join('') +
           `</optgroup>`;
 
@@ -926,6 +1037,7 @@
           if (activeTab === 'mounts' && item.ecosystem !== sec) return false;
           if (activeTab === 'suppressors') {
             if (sec.startsWith('cal:') && item.caliber !== sec.slice(4)) return false;
+            if (sec.startsWith('mnt:') && item.hubSpec !== sec.slice(4)) return false;
             if (sec.startsWith('mat:') && item.material !== sec.slice(4)) return false;
           }
         }
