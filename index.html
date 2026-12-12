@@ -116,12 +116,11 @@
 
   <!-- PRIMARY VIEW: 3-Tab Search & Compatibility Aggregator -->
   <main id="view-portal" class="flex-1 max-w-7xl w-full mx-auto px-4 py-4 md:py-6 space-y-4 md:space-y-5">
-    <!-- 3-Tab Switcher -->
+    <!-- 3-Tab Switcher (Tab 01 / Tab 02 / Tab 03 labels removed) -->
     <div class="grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-3.5" role="tablist" aria-label="Product Categories">
       <button type="button" id="tab-ammo" onclick="navigateHash('#ammo')" role="tab" aria-selected="true"
         class="tab-btn p-3.5 md:p-4 rounded-xl border border-accent bg-panelAlt text-left transition">
-        <div class="flex items-center justify-between gap-2">
-          <span class="text-xs font-mono uppercase tracking-wider font-semibold text-accent">Tab 01</span>
+        <div class="flex items-center justify-end gap-2">
           <span class="text-xs px-2 py-0.5 rounded-md bg-emeraldSignal/15 text-emeraldSignal font-medium whitespace-nowrap">Landed CPR</span>
         </div>
         <div class="text-base font-semibold text-ink mt-1">Subsonic Ammo</div>
@@ -130,8 +129,7 @@
 
       <button type="button" id="tab-mounts" onclick="navigateHash('#mounts')" role="tab" aria-selected="false"
         class="tab-btn p-3.5 md:p-4 rounded-xl border border-line bg-panel hover:border-accent/50 text-left transition">
-        <div class="flex items-center justify-between gap-2">
-          <span class="text-xs font-mono uppercase tracking-wider font-semibold text-inkMuted">Tab 02</span>
+        <div class="flex items-center justify-end gap-2">
           <span class="text-xs px-2 py-0.5 rounded-md bg-chip border border-line text-inkSub font-medium whitespace-nowrap">HUB 1.375x24</span>
         </div>
         <div class="text-base font-semibold text-ink mt-1">HUB Mounts &amp; Muzzle Devices</div>
@@ -140,8 +138,7 @@
 
       <button type="button" id="tab-suppressors" onclick="navigateHash('#suppressors')" role="tab" aria-selected="false"
         class="tab-btn p-3.5 md:p-4 rounded-xl border border-line bg-panel hover:border-accent/50 text-left transition">
-        <div class="flex items-center justify-between gap-2">
-          <span class="text-xs font-mono uppercase tracking-wider font-semibold text-inkMuted">Tab 03</span>
+        <div class="flex items-center justify-end gap-2">
           <span class="text-xs px-2 py-0.5 rounded-md bg-chip border border-line text-inkSub font-medium whitespace-nowrap">Landed + Transfer</span>
         </div>
         <div class="text-base font-semibold text-ink mt-1">Suppressors</div>
@@ -578,7 +575,7 @@
       }
     }
 
-    // 6 Original Technical Reference & Buyer Guides
+    // Technical Reference & Buyer Guides
     const GUIDES = [
       {
         id: 'hub-standard',
@@ -692,6 +689,44 @@
             <div class="text-[11px] font-mono uppercase tracking-wider text-accent font-semibold">MAP Compliance</div>
             <p class="text-xs sm:text-sm text-inkSub break-words">Many manufacturers enforce <strong>Minimum Advertised Price (MAP)</strong> policies governing the lowest price a retailer or third-party search portal may publicly advertise on a listing page.</p>
             <p class="text-xs sm:text-sm text-inkSub break-words">When a listing carries the <span class="text-amberWarn font-medium">MAP Restricted &mdash; Check Retailer</span> badge on HushScout.com, raw pricing is intentionally masked on the search card to respect manufacturer and partner feed rules. Clicking <strong>Check Retailer Price &nearr;</strong> takes you directly to the authorized merchant's product page.</p>
+          </div>
+        `
+      },
+      {
+        id: 'setting-alerts',
+        badge: 'Alerts How-To',
+        title: 'How to Set Price & Restock Alerts',
+        summary: 'Step-by-step instructions for setting target-price or back-in-stock alerts and managing subscriptions.',
+        body: `
+          <h2 class="text-lg sm:text-xl font-bold text-ink break-words">How to Set Price &amp; Restock Alerts</h2>
+          <div class="bg-obsidian border border-line rounded-lg p-3.5 sm:p-4 space-y-2.5">
+            <div class="text-[11px] font-mono uppercase tracking-wider text-accent font-semibold">Getting Started</div>
+            <p class="text-xs sm:text-sm text-inkSub break-words">Want a heads-up when a listing drops to your target price or comes back in stock? Here is how to set an alert:</p>
+            <ol class="list-decimal pl-5 space-y-1.5 text-xs sm:text-sm text-inkSub">
+              <li><strong class="text-ink">Pick a listing:</strong> Open the alert option on the listing you want to watch so the form starts pre-filled with that item's details.</li>
+              <li><strong class="text-ink">Enter your email and target price:</strong> Add the email address where you want notifications sent and enter your target pre-tax landed price (<span class="font-mono text-ink">$</span>).</li>
+              <li><strong class="text-ink">Choose your trigger condition:</strong> Pick <strong class="text-ink">Target Price OR Restock</strong> to get notified when the item is in stock at or below your target price, <strong class="text-ink">Target Price Drop Only</strong> to watch for price thresholds, or <strong class="text-ink">Back-in-Stock Alert Only</strong> to hear when an out-of-stock item returns, then save your alert.</li>
+              <li><strong class="text-ink">Manage or opt out anytime:</strong> Review or manage your saved alerts in the Alerts drawer, and use the unsubscribe link in any alert email if you want to stop alerts.</li>
+            </ol>
+            <p class="text-xs sm:text-sm text-inkSub pt-1 break-words">HushScout does not sell subscriber email addresses—your email is used solely for the alerts you request.</p>
+          </div>
+        `
+      },
+      {
+        id: 'sales-tax-estimator',
+        badge: 'Tax Estimator',
+        title: 'How to Use the Sales Tax Estimator',
+        summary: 'How to enter an optional local tax rate and reset back to the pre-tax landed cost baseline.',
+        body: `
+          <h2 class="text-lg sm:text-xl font-bold text-ink break-words">How to Use the Sales Tax Estimator</h2>
+          <div class="bg-obsidian border border-line rounded-lg p-3.5 sm:p-4 space-y-2.5">
+            <div class="text-[11px] font-mono uppercase tracking-wider text-accent font-semibold">Optional Tax Rate Input</div>
+            <p class="text-xs sm:text-sm text-inkSub break-words">By default, HushScout ranks and shows listings using <strong>Pre-Tax Landed Cost</strong> (<span class="font-mono text-ink">Item + Shipping + Est. Transfer</span>, where applicable) because actual sales or excise tax depends on your shipping ZIP code and retailer tax rules. Here is how to use the optional estimator:</p>
+            <ol class="list-decimal pl-5 space-y-1.5 text-xs sm:text-sm text-inkSub">
+              <li><strong class="text-ink">Start from the pre-tax baseline:</strong> With <strong class="text-ink">Est. Tax % (Optional)</strong> set to <span class="font-mono text-ink">0</span>, all totals and comparisons reflect pre-tax landed cost.</li>
+              <li><strong class="text-ink">Enter your estimated tax rate:</strong> Type your local tax rate into <strong class="text-ink">Est. Tax % (Optional)</strong> in the filter bar (for example, <span class="font-mono text-ink">7.8</span> for 7.8%) to factor an estimated tax multiplier into your price comparisons.</li>
+              <li><strong class="text-ink">Reset anytime:</strong> Change the rate back to <span class="font-mono text-ink">0</span> or click <strong class="text-ink">Reset</strong> in the filter bar to return to the unadjusted pre-tax baseline.</li>
+            </ol>
           </div>
         `
       }
