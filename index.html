@@ -575,27 +575,65 @@
       }
     }
 
-    // Technical Reference & Buyer Guides
+    // Technical Reference & Buyer Guides (Ordered for immediate utility first)
     const GUIDES = [
       {
-        id: 'hub-standard',
-        badge: 'Mounts & Threading',
-        title: 'HUB 1.375x24 Mount Compatibility & Blast Chamber Depth',
-        summary: 'How the universal 1.375"-24 TPI rear mount standard works and how to measure muzzle device overhang.',
+        id: 'true-otd-math',
+        badge: 'Pricing Methodology',
+        title: 'How Pre-Tax Landed Cost & CPR Math Works',
+        summary: 'Eliminating low-sticker / high-shipping distortion across ammunition, mounts, and NFA items.',
         body: `
-          <h2 class="text-lg sm:text-xl font-bold text-ink break-words">HUB 1.375x24 Mount Compatibility &amp; Blast Chamber Depth</h2>
+          <h2 class="text-lg sm:text-xl font-bold text-ink break-words">How Pre-Tax Landed Cost &amp; CPR Math Works</h2>
           <div class="bg-obsidian border border-line rounded-lg p-3.5 sm:p-4 space-y-2">
-            <div class="text-[11px] font-mono uppercase tracking-wider text-accent font-semibold">Universal HUB Standard</div>
-            <p class="text-xs sm:text-sm text-inkSub break-words">The <strong>1.375&Prime;&ndash;24 TPI</strong> internal rear thread pattern (commonly labeled <strong>HUB</strong> or <strong>Bravo</strong>) allows a single suppressor body to accept mounting adapters across multiple ecosystems—including Plan B / Rearden, KeyMo, ASR, Xeno, and Direct Thread.</p>
+            <div class="text-[11px] font-mono uppercase tracking-wider text-accent font-semibold">Why Sticker Price Misleads</div>
+            <p class="text-xs sm:text-sm text-inkSub break-words">Traditional deal listings often sort strictly by base item price, allowing a listing with a $10 lower sticker price and a $24 shipping surcharge to outrank a free-shipping retailer that actually costs less at checkout.</p>
           </div>
           <div class="bg-obsidian border border-line rounded-lg p-3.5 sm:p-4 space-y-2">
-            <div class="text-[11px] font-mono uppercase tracking-wider text-accent font-semibold">Blast-Chamber Depth &amp; Overrun</div>
-            <p class="text-xs sm:text-sm text-inkSub break-words">Even when both the suppressor and adapter share 1.375x24 HUB threads, verify <strong>blast-chamber depth</strong> (distance from the rear face of the suppressor to the first blast baffle) against your muzzle device's forward protrusion:</p>
-            <ul class="list-disc pl-5 space-y-1.5 text-xs sm:text-sm text-inkSub">
-              <li><strong>Compact adapters (e.g., Rearden Atlas, Xeno):</strong> Add minimal overall length, meaning long flash hiders or three-prong devices extend deeper into the blast chamber.</li>
-              <li><strong>Extended adapters (e.g., KeyMo, ASR):</strong> Move the muzzle device further rearward, providing extra clearance for longer brakes and flash hiders at the cost of additional length and weight.</li>
-              <li><strong>Verify before firing:</strong> Always confirm both the adapter's overrun dimension and the suppressor's maximum muzzle-device depth with the manufacturer.</li>
-            </ul>
+            <div class="text-[11px] font-mono uppercase tracking-wider text-accent font-semibold">Landed Cost Formulas</div>
+            <div class="font-mono text-xs space-y-1 text-ink overflow-x-auto">
+              <div>Ammo Pre-Tax Landed CPR = (Item Price + Shipping) &divide; Total Rounds</div>
+              <div>Mount Pre-Tax Landed Price = Unit Price + Shipping</div>
+              <div>Suppressor Pre-Tax Landed Price = Item Price + Shipping + Est. Dealer Transfer</div>
+            </div>
+            <p class="text-xs sm:text-sm text-inkSub pt-1 break-words">Because sales and excise taxes vary by buyer shipping ZIP code and retailer nexus, HushScout displays <strong>Pre-Tax Landed Cost</strong> by default and provides an optional <strong>Est. Tax %</strong> field in the filter bar so you can dial in your local tax rate directly.</p>
+          </div>
+        `
+      },
+      {
+        id: 'sales-tax-estimator',
+        badge: 'Tax Estimator',
+        title: 'How to Use the Sales Tax Estimator',
+        summary: 'How to enter an optional local tax rate and reset back to the pre-tax landed cost baseline.',
+        body: `
+          <h2 class="text-lg sm:text-xl font-bold text-ink break-words">How to Use the Sales Tax Estimator</h2>
+          <div class="bg-obsidian border border-line rounded-lg p-3.5 sm:p-4 space-y-2.5">
+            <div class="text-[11px] font-mono uppercase tracking-wider text-accent font-semibold">Optional Tax Rate Input</div>
+            <p class="text-xs sm:text-sm text-inkSub break-words">By default, HushScout ranks and shows listings using <strong>Pre-Tax Landed Cost</strong> (<span class="font-mono text-ink">Item + Shipping + Est. Transfer</span>, where applicable) because actual sales or excise tax depends on your shipping ZIP code and retailer tax rules. Here is how to use the optional estimator:</p>
+            <ol class="list-decimal pl-5 space-y-1.5 text-xs sm:text-sm text-inkSub">
+              <li><strong class="text-ink">Start from the pre-tax baseline:</strong> With <strong class="text-ink">Est. Tax % (Optional)</strong> set to <span class="font-mono text-ink">0</span>, all totals and comparisons reflect pre-tax landed cost.</li>
+              <li><strong class="text-ink">Enter your estimated tax rate:</strong> Type your local tax rate into <strong class="text-ink">Est. Tax % (Optional)</strong> in the filter bar (for example, <span class="font-mono text-ink">7.8</span> for 7.8%) to factor an estimated tax multiplier into your price comparisons.</li>
+              <li><strong class="text-ink">Reset anytime:</strong> Change the rate back to <span class="font-mono text-ink">0</span> or click <strong class="text-ink">Reset</strong> in the filter bar to return to the unadjusted pre-tax baseline.</li>
+            </ol>
+          </div>
+        `
+      },
+      {
+        id: 'setting-alerts',
+        badge: 'Alerts How-To',
+        title: 'How to Set Price & Restock Alerts',
+        summary: 'Step-by-step instructions for setting target-price or back-in-stock alerts and managing subscriptions.',
+        body: `
+          <h2 class="text-lg sm:text-xl font-bold text-ink break-words">How to Set Price &amp; Restock Alerts</h2>
+          <div class="bg-obsidian border border-line rounded-lg p-3.5 sm:p-4 space-y-2.5">
+            <div class="text-[11px] font-mono uppercase tracking-wider text-accent font-semibold">Getting Started</div>
+            <p class="text-xs sm:text-sm text-inkSub break-words">Want a heads-up when a listing drops to your target price or comes back in stock? Here is how to set an alert:</p>
+            <ol class="list-decimal pl-5 space-y-1.5 text-xs sm:text-sm text-inkSub">
+              <li><strong class="text-ink">Pick a listing:</strong> Open the alert option on the listing you want to watch so the form starts pre-filled with that item's details.</li>
+              <li><strong class="text-ink">Enter your email and target price:</strong> Add the email address where you want notifications sent and enter your target pre-tax landed price (<span class="font-mono text-ink">$</span>).</li>
+              <li><strong class="text-ink">Choose your trigger condition:</strong> Pick <strong class="text-ink">Target Price OR Restock</strong> to get notified when the item is in stock at or below your target price, <strong class="text-ink">Target Price Drop Only</strong> to watch for price thresholds, or <strong class="text-ink">Back-in-Stock Alert Only</strong> to hear when an out-of-stock item returns, then save your alert.</li>
+              <li><strong class="text-ink">Manage or opt out anytime:</strong> Review or manage your saved alerts in the Alerts drawer, and use the unsubscribe link in any alert email if you want to stop alerts.</li>
+            </ol>
+            <p class="text-xs sm:text-sm text-inkSub pt-1 break-words">HushScout does not sell subscriber email addresses—your email is used solely for the alerts you request.</p>
           </div>
         `
       },
@@ -621,24 +659,24 @@
         `
       },
       {
-        id: 'true-otd-math',
-        badge: 'Pricing Methodology',
-        title: 'How Pre-Tax Landed Cost & CPR Math Works',
-        summary: 'Eliminating low-sticker / high-shipping distortion across ammunition, mounts, and NFA items.',
+        id: 'hub-standard',
+        badge: 'Mounts & Threading',
+        title: 'HUB 1.375x24 Mount Compatibility & Blast Chamber Depth',
+        summary: 'How the universal 1.375"-24 TPI rear mount standard works and how to measure muzzle device overhang.',
         body: `
-          <h2 class="text-lg sm:text-xl font-bold text-ink break-words">How Pre-Tax Landed Cost &amp; CPR Math Works</h2>
+          <h2 class="text-lg sm:text-xl font-bold text-ink break-words">HUB 1.375x24 Mount Compatibility &amp; Blast Chamber Depth</h2>
           <div class="bg-obsidian border border-line rounded-lg p-3.5 sm:p-4 space-y-2">
-            <div class="text-[11px] font-mono uppercase tracking-wider text-accent font-semibold">Why Sticker Price Misleads</div>
-            <p class="text-xs sm:text-sm text-inkSub break-words">Traditional deal listings often sort strictly by base item price, allowing a listing with a $10 lower sticker price and a $24 shipping surcharge to outrank a free-shipping retailer that actually costs less at checkout.</p>
+            <div class="text-[11px] font-mono uppercase tracking-wider text-accent font-semibold">Universal HUB Standard</div>
+            <p class="text-xs sm:text-sm text-inkSub break-words">The <strong>1.375&Prime;&ndash;24 TPI</strong> internal rear thread pattern (commonly labeled <strong>HUB</strong> or <strong>Bravo</strong>) allows a single suppressor body to accept mounting adapters across multiple ecosystems—including Plan B / Rearden, KeyMo, ASR, Xeno, and Direct Thread.</p>
           </div>
           <div class="bg-obsidian border border-line rounded-lg p-3.5 sm:p-4 space-y-2">
-            <div class="text-[11px] font-mono uppercase tracking-wider text-accent font-semibold">Landed Cost Formulas</div>
-            <div class="font-mono text-xs space-y-1 text-ink overflow-x-auto">
-              <div>Ammo Pre-Tax Landed CPR = (Item Price + Shipping) &divide; Total Rounds</div>
-              <div>Mount Pre-Tax Landed Price = Unit Price + Shipping</div>
-              <div>Suppressor Pre-Tax Landed Price = Item Price + Shipping + Est. Dealer Transfer</div>
-            </div>
-            <p class="text-xs sm:text-sm text-inkSub pt-1 break-words">Because sales and excise taxes vary by buyer shipping ZIP code and retailer nexus, HushScout displays <strong>Pre-Tax Landed Cost</strong> by default and provides an optional <strong>Est. Tax %</strong> field in the filter bar so you can dial in your local tax rate directly.</p>
+            <div class="text-[11px] font-mono uppercase tracking-wider text-accent font-semibold">Blast-Chamber Depth &amp; Overrun</div>
+            <p class="text-xs sm:text-sm text-inkSub break-words">Even when both the suppressor and adapter share 1.375x24 HUB threads, verify <strong>blast-chamber depth</strong> (distance from the rear face of the suppressor to the first blast baffle) against your muzzle device's forward protrusion:</p>
+            <ul class="list-disc pl-5 space-y-1.5 text-xs sm:text-sm text-inkSub">
+              <li><strong>Compact adapters (e.g., Rearden Atlas, Xeno):</strong> Add minimal overall length, meaning long flash hiders or three-prong devices extend deeper into the blast chamber.</li>
+              <li><strong>Extended adapters (e.g., KeyMo, ASR):</strong> Move the muzzle device further rearward, providing extra clearance for longer brakes and flash hiders at the cost of additional length and weight.</li>
+              <li><strong>Verify before firing:</strong> Always confirm both the adapter's overrun dimension and the suppressor's maximum muzzle-device depth with the manufacturer.</li>
+            </ul>
           </div>
         `
       },
@@ -689,44 +727,6 @@
             <div class="text-[11px] font-mono uppercase tracking-wider text-accent font-semibold">MAP Compliance</div>
             <p class="text-xs sm:text-sm text-inkSub break-words">Many manufacturers enforce <strong>Minimum Advertised Price (MAP)</strong> policies governing the lowest price a retailer or third-party search portal may publicly advertise on a listing page.</p>
             <p class="text-xs sm:text-sm text-inkSub break-words">When a listing carries the <span class="text-amberWarn font-medium">MAP Restricted &mdash; Check Retailer</span> badge on HushScout.com, raw pricing is intentionally masked on the search card to respect manufacturer and partner feed rules. Clicking <strong>Check Retailer Price &nearr;</strong> takes you directly to the authorized merchant's product page.</p>
-          </div>
-        `
-      },
-      {
-        id: 'setting-alerts',
-        badge: 'Alerts How-To',
-        title: 'How to Set Price & Restock Alerts',
-        summary: 'Step-by-step instructions for setting target-price or back-in-stock alerts and managing subscriptions.',
-        body: `
-          <h2 class="text-lg sm:text-xl font-bold text-ink break-words">How to Set Price &amp; Restock Alerts</h2>
-          <div class="bg-obsidian border border-line rounded-lg p-3.5 sm:p-4 space-y-2.5">
-            <div class="text-[11px] font-mono uppercase tracking-wider text-accent font-semibold">Getting Started</div>
-            <p class="text-xs sm:text-sm text-inkSub break-words">Want a heads-up when a listing drops to your target price or comes back in stock? Here is how to set an alert:</p>
-            <ol class="list-decimal pl-5 space-y-1.5 text-xs sm:text-sm text-inkSub">
-              <li><strong class="text-ink">Pick a listing:</strong> Open the alert option on the listing you want to watch so the form starts pre-filled with that item's details.</li>
-              <li><strong class="text-ink">Enter your email and target price:</strong> Add the email address where you want notifications sent and enter your target pre-tax landed price (<span class="font-mono text-ink">$</span>).</li>
-              <li><strong class="text-ink">Choose your trigger condition:</strong> Pick <strong class="text-ink">Target Price OR Restock</strong> to get notified when the item is in stock at or below your target price, <strong class="text-ink">Target Price Drop Only</strong> to watch for price thresholds, or <strong class="text-ink">Back-in-Stock Alert Only</strong> to hear when an out-of-stock item returns, then save your alert.</li>
-              <li><strong class="text-ink">Manage or opt out anytime:</strong> Review or manage your saved alerts in the Alerts drawer, and use the unsubscribe link in any alert email if you want to stop alerts.</li>
-            </ol>
-            <p class="text-xs sm:text-sm text-inkSub pt-1 break-words">HushScout does not sell subscriber email addresses—your email is used solely for the alerts you request.</p>
-          </div>
-        `
-      },
-      {
-        id: 'sales-tax-estimator',
-        badge: 'Tax Estimator',
-        title: 'How to Use the Sales Tax Estimator',
-        summary: 'How to enter an optional local tax rate and reset back to the pre-tax landed cost baseline.',
-        body: `
-          <h2 class="text-lg sm:text-xl font-bold text-ink break-words">How to Use the Sales Tax Estimator</h2>
-          <div class="bg-obsidian border border-line rounded-lg p-3.5 sm:p-4 space-y-2.5">
-            <div class="text-[11px] font-mono uppercase tracking-wider text-accent font-semibold">Optional Tax Rate Input</div>
-            <p class="text-xs sm:text-sm text-inkSub break-words">By default, HushScout ranks and shows listings using <strong>Pre-Tax Landed Cost</strong> (<span class="font-mono text-ink">Item + Shipping + Est. Transfer</span>, where applicable) because actual sales or excise tax depends on your shipping ZIP code and retailer tax rules. Here is how to use the optional estimator:</p>
-            <ol class="list-decimal pl-5 space-y-1.5 text-xs sm:text-sm text-inkSub">
-              <li><strong class="text-ink">Start from the pre-tax baseline:</strong> With <strong class="text-ink">Est. Tax % (Optional)</strong> set to <span class="font-mono text-ink">0</span>, all totals and comparisons reflect pre-tax landed cost.</li>
-              <li><strong class="text-ink">Enter your estimated tax rate:</strong> Type your local tax rate into <strong class="text-ink">Est. Tax % (Optional)</strong> in the filter bar (for example, <span class="font-mono text-ink">7.8</span> for 7.8%) to factor an estimated tax multiplier into your price comparisons.</li>
-              <li><strong class="text-ink">Reset anytime:</strong> Change the rate back to <span class="font-mono text-ink">0</span> or click <strong class="text-ink">Reset</strong> in the filter bar to return to the unadjusted pre-tax baseline.</li>
-            </ol>
           </div>
         `
       }
